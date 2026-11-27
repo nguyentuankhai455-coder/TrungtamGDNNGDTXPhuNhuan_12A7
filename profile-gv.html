@@ -131,7 +131,7 @@
 
  // Nhận diện các cách đặt tên mục đang được dùng trong Google Sheets.
  // Không bắt các chữ I/II/III nằm trong câu thông thường hoặc trong bản dịch tiếng Anh.
- const viSectionRe=/(^|\s)(IV|III|II|I)\.\s*(THÔNG TIN CHUNG|PHONG CÁCH GIẢNG DẠY\s*&\s*NĂNG LỰC CHUYÊN MÔN|CHUYÊN MÔN\s*&\s*THẾ MẠNH(?:\s*\([^)]*\))?|TƯƠNG TÁC VỚI HỌC VIÊN|ĐẶC ĐIỂM PHONG CÁCH QUẢN LÝ(?:\s*\([^)]*\))?|ĐÁNH GIÁ TỔNG QUAN)(?=\s|$)/giu;
+ const viSectionRe=/(^|\s)(IV|III|II|I)\.\s*(THÔNG TIN CHUNG|PHONG CÁCH GIẢNG DẠY\s*&\s*NĂNG LỰC CHUYÊN MÔN|CHUYÊN MÔN\s*&\s*THẾ MẠNH(?:\s*\([^)]*\))?|PHONG CÁCH TƯƠNG TÁC\s*&\s*QUAN TÂM HỌC VIÊN|TƯƠNG TÁC\s*&\s*QUAN TÂM HỌC VIÊN|TƯƠNG TÁC VỚI HỌC VIÊN|ĐẶC ĐIỂM PHONG CÁCH QUẢN LÝ(?:\s*\([^)]*\))?|ĐÁNH GIÁ TỔNG QUAN)(?=\s|$)/giu;
  const enSectionRe=/(^|\s)(IV|III|II|I)\.\s*(GENERAL INFORMATION|TEACHING STYLE\s*&\s*PROFESSIONAL COMPETENCE|INTERACTION WITH STUDENTS|OVERALL ASSESSMENT)(?=\s|$)/giu;
 
  function splitContentByHeadings(source, regex, language){
