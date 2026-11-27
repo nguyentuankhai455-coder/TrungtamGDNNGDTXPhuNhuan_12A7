@@ -41,6 +41,24 @@
   #a7-lightbox .lightbox-close{right:10px;top:10px;width:36px;height:36px}
   #a7-lightbox .lightbox-counter{bottom:10px}
 }
+
+/* Video nhúng trong nội dung bài viết */
+.article-body .article-video-embed,
+.article-video-list .article-video-embed{
+  position:relative;width:100%;aspect-ratio:16/9;margin:18px 0;
+  overflow:hidden;border:1px solid var(--line);border-radius:16px;
+  background:#071a2b;box-shadow:0 8px 24px rgba(8,27,45,.10)
+}
+.article-video-embed iframe,
+.article-video-embed video{
+  position:absolute;inset:0;width:100%;height:100%;border:0;display:block
+}
+.article-video-list{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+.article-video-list .media-chips{margin:0}
+@media(max-width:600px){
+  .article-body .article-video-embed,
+  .article-video-list .article-video-embed{margin:14px 0;border-radius:12px}
+}
 </style>
 
 </head><body>
@@ -410,6 +428,161 @@
   const safe=esc(text);
   return safe.replace(/(https?:\/\/[^\s<]+)/g,url=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`);
  }
+
+ // Chỉ cho phép nhúng từ các nền tảng video phổ biến; không chèn iframe tùy ý
+ // từ Google Sheets để tránh biến nội dung bài viết thành HTML có thể thực thi.
+ function safeVideoEmbedUrl(raw){
+  let value=String(raw||'').trim().replace(/&amp;/gi,'&');
+  if(value.startsWith('//')) value='https:'+value;
+  if(!/^https:\/\//i.test(value)) return '';
+
+  let url;
+  try{ url=new URL(value); }catch(error){ return ''; }
+  if(url.protocol!=='https:' || url.username || url.password) return '';
+
+  const host=url.hostname.toLowerCase().replace(/^www\./,'');
+  const parts=url.pathname.split('/').filter(Boolean);
+  const keepStart=()=>{
+   const start=url.searchParams.get('start');
+   return start && /^\d+$/.test(start) ? '?start='+start : '';
+  };
+
+  // Fembed: chỉ cho phép đúng host fembed.co và đường dẫn /embed/{videoId}.
+  // Ví dụ: https://fembed.co/embed/s-WY_E71zinrA
+  if(host==='fembed.co' && parts[0]==='embed' && parts[1] &&
+     /^[A-Za-z0-9_-]{6,}$/.test(parts[1]) && parts.length===2){
+   return 'https://fembed.co/embed/'+encodeURIComponent(parts[1]);
+  }
+
+  // YouTube / youtu.be / YouTube Shorts
+  if(host==='youtu.be' && parts[0]){
+   return 'https://www.youtube.com/embed/'+encodeURIComponent(parts[0])+keepStart();
+  }
+  if(host==='youtube.com' || host==='m.youtube.com' || host==='youtube-nocookie.com'){
+   let videoId='';
+   if(url.pathname==='/watch') videoId=url.searchParams.get('v')||'';
+   else if(parts[0]==='shorts' || parts[0]==='live') videoId=parts[1]||'';
+   else if(parts[0]==='embed') videoId=parts[1]||'';
+   if(videoId && /^[A-Za-z0-9_-]{6,}$/.test(videoId)){
+    const domain=host==='youtube-nocookie.com'?'www.youtube-nocookie.com':'www.youtube.com';
+    return 'https://'+domain+'/embed/'+encodeURIComponent(videoId)+keepStart();
+   }
+  }
+
+  // Vimeo
+  if(host==='player.vimeo.com' && parts[0]==='video' && /^\d+$/.test(parts[1]||'')){
+   return 'https://player.vimeo.com/video/'+parts[1];
+  }
+  if(host==='vimeo.com' && parts[0] && /^\d+$/.test(parts[0])){
+   return 'https://player.vimeo.com/video/'+parts[0];
+  }
+
+  // Google Drive preview
+  if(host==='drive.google.com'){
+   const match=url.pathname.match(/\/file\/d\/([A-Za-z0-9_-]+)/);
+   const fileId=(match&&match[1])||url.searchParams.get('id')||'';
+   if(fileId && /^[A-Za-z0-9_-]+$/.test(fileId)){
+    return 'https://drive.google.com/file/d/'+fileId+'/preview';
+   }
+  }
+
+  // Dailymotion
+  if(host==='dai.ly' && parts[0]){
+   return 'https://www.dailymotion.com/embed/video/'+encodeURIComponent(parts[0]);
+  }
+  if(host==='dailymotion.com' && parts[0]==='video' && parts[1]){
+   return 'https://www.dailymotion.com/embed/video/'+encodeURIComponent(parts[1]);
+  }
+  if(host==='geo.dailymotion.com' && url.pathname.startsWith('/player/')){
+   return url.href;
+  }
+
+  // Facebook video plugin embed
+  if((host==='facebook.com' || host==='m.facebook.com') && url.pathname==='/plugins/video.php'){
+   return url.href;
+  }
+
+  // Loom
+  if(host==='loom.com' && parts[0]==='share' && parts[1]){
+   return 'https://www.loom.com/embed/'+encodeURIComponent(parts[1]);
+  }
+  if(host==='loom.com' && parts[0]==='embed' && parts[1]){
+   return 'https://www.loom.com/embed/'+encodeURIComponent(parts[1]);
+  }
+
+  return '';
+ }
+
+ function extractIframeEmbeds(source,usedSources){
+  const embeds=[];
+  const markerSource=String(source==null?'':source);
+  let index=0;
+  const text=markerSource.replace(/<iframe\b([^>]*)>(?:[\s\S]*?<\/iframe\s*>)?/gi,(whole,attributes)=>{
+   const srcMatch=String(attributes||'').match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+   const rawSrc=srcMatch?(srcMatch[1]||srcMatch[2]||srcMatch[3]||''):'';
+   const safeSrc=safeVideoEmbedUrl(rawSrc);
+   if(safeSrc){
+    if(!usedSources.has(safeSrc)){
+     usedSources.add(safeSrc);
+     const token='__A7_VIDEO_EMBED_'+(index++)+'__';
+     embeds.push({token:token,src:safeSrc});
+     return '\n'+token+'\n';
+    }
+    // Nếu video đã xuất hiện ở phần nội dung thì không nhúng lặp lại.
+    return '\n';
+   }
+   // Không đưa iframe không rõ nguồn ra trình duyệt.
+   return '\n[Video nhúng không thuộc nguồn được hỗ trợ]\n';
+  });
+  return {text:text,embeds:embeds};
+ }
+
+ function buildIframeHtml(src,title){
+  return `<div class="article-video-embed"><iframe src="${esc(src)}" title="${esc(title||'Video bài viết 12A7')}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
+ }
+
+ function renderRichContent(rawContent,usedSources){
+  const extracted=extractIframeEmbeds(rawContent,usedSources);
+  const embedByToken=new Map(extracted.embeds.map(item=>[item.token,item.src]));
+  const pieces=extracted.text.split(/(__A7_VIDEO_EMBED_\d+__)/g);
+  return pieces.map(piece=>{
+   if(embedByToken.has(piece)) return buildIframeHtml(embedByToken.get(piece),'Video trong nội dung bài viết');
+   return linkify(piece);
+  }).join('');
+ }
+
+ function renderVideoField(rawVideos,usedSources){
+  const raw=Array.isArray(rawVideos)?rawVideos.join('\n'):String(rawVideos==null?'':rawVideos);
+  const extracted=extractIframeEmbeds(raw,usedSources);
+  let html=extracted.embeds.map((item,index)=>buildIframeHtml(item.src,'Video đính kèm '+(index+1))).join('');
+
+  // Xử lý thêm đường dẫn video hoặc link YouTube/Vimeo được dán trực tiếp.
+  const remaining=extracted.text
+   .replace(/\[Video nhúng không thuộc nguồn được hỗ trợ\]/g,'')
+   .trim();
+  const items=remaining.split(/[\n\r,;]+/).map(item=>item.trim().replace(/^["']|["']$/g,'')).filter(Boolean);
+  const links=[];
+  items.forEach(item=>{
+   const embedSrc=safeVideoEmbedUrl(item);
+   if(embedSrc){
+    if(!usedSources.has(embedSrc)){
+     usedSources.add(embedSrc);
+     html+=buildIframeHtml(embedSrc,'Video đính kèm');
+    }
+    return;
+   }
+   if(/^https:\/\/\S+\.(mp4|webm|ogg)(\?[^\s]*)?$/i.test(item)){
+    html+=`<div class="article-video-embed"><video controls playsinline preload="metadata"><source src="${esc(item)}"></video></div>`;
+    return;
+   }
+   if(/^https?:\/\/\S+$/i.test(item)) links.push(item);
+  });
+
+  if(links.length){
+   html+=`<div class="media-chips">${links.map((url,index)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">▶ Mở video/liên kết ${index+1}</a>`).join('')}</div>`;
+  }
+  return html?`<div class="article-video-list">${html}</div>`:'';
+ }
  function renderArticle(title,date,author,summary,content,images=[],videos=[]){
   document.title=(title||'Bài viết')+' | 12A7';
   A7.$('#article-page-title').textContent=title||'Chi tiết nội dung';
@@ -419,8 +592,10 @@
   a7GalleryImages.forEach((url,index)=>{
    media+=`<img src="${esc(url)}" alt="${esc(title)}" loading="lazy" onclick="window.a7OpenLightbox(${index})">`;
   });
-  const videoHtml=videos.length?`<div class="media-chips">${videos.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">▶ Mở video ${i+1}</a>`).join('')}</div>`:'';
-  A7.$('#article-detail').innerHTML=`<div class="meta"><span>◷ ${esc(date)}</span><span>✦ ${esc(author)}</span></div><h2 style="font-size:clamp(24px,3.5vw,34px);line-height:1.28;color:var(--navy);margin:12px 0 18px">${esc(title)}</h2>${summary?`<div class="news-card" style="background:#f7fafb"><b>Tóm tắt</b><p>${linkify(summary)}</p></div>`:''}<div class="article-body">${linkify(content||'Chưa có nội dung chi tiết.')}</div>${media?`<div class="article-media">${media}</div>`:''}${videoHtml}`;
+  const usedVideoSources=new Set();
+  const articleContent=renderRichContent(content||'Chưa có nội dung chi tiết.',usedVideoSources);
+  const videoHtml=renderVideoField(videos,usedVideoSources);
+  A7.$('#article-detail').innerHTML=`<div class="meta"><span>◷ ${esc(date)}</span><span>✦ ${esc(author)}</span></div><h2 style="font-size:clamp(24px,3.5vw,34px);line-height:1.28;color:var(--navy);margin:12px 0 18px">${esc(title)}</h2>${summary?`<div class="news-card" style="background:#f7fafb"><b>Tóm tắt</b><p>${linkify(summary)}</p></div>`:''}<div class="article-body">${articleContent}</div>${media?`<div class="article-media">${media}</div>`:''}${videoHtml}`;
   initEngagement();
  }
  function noArticle(message){A7.$('#article-detail').innerHTML=`<div class="empty-state">${esc(message)}</div>`;}
@@ -471,7 +646,7 @@
     return;
    }
    const images=parseImageLinks(found[col.image]||'');
-   const videos=parseImageLinks(found[col.video]||'');
+   const videos=found[col.video]||'';
    renderArticle(
     found[col.title]||'Bài viết phong trào',
     found[col.date]||'',
@@ -518,7 +693,8 @@
    if(!row){noArticle('Không tìm thấy bài viết.');return;}
    const c=row.c||[];
    const images=parseImageLinks(A7.parseCell(c[6]));
-   renderArticle(A7.parseCell(c[3]),A7.parseCell(c[1]),A7.parseCell(c[2]),A7.parseCell(c[4]),A7.parseCell(c[5])||A7.parseCell(c[4]),images,[]);
+   const videos=A7.parseCell(c[7]);
+   renderArticle(A7.parseCell(c[3]),A7.parseCell(c[1]),A7.parseCell(c[2]),A7.parseCell(c[4]),A7.parseCell(c[5])||A7.parseCell(c[4]),images,videos);
   });
  }
  if(type==='gocxanh')loadMovement();
