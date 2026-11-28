@@ -59,6 +59,18 @@
   .article-body .article-video-embed,
   .article-video-list .article-video-embed{margin:14px 0;border-radius:12px}
 }
+
+/* Hiển thị nội dung bài Blogspot đã được làm sạch */
+.article-body{line-height:1.8;overflow-wrap:anywhere}
+.article-body p{margin:10px 0}
+.article-body h1,.article-body h2,.article-body h3,.article-body h4{line-height:1.35;margin:18px 0 10px;color:var(--navy)}
+.article-body ul,.article-body ol{padding-left:26px;margin:10px 0}
+.article-body li{margin:5px 0}
+.article-body img{display:block;max-width:100%;height:auto;margin:14px auto;border-radius:12px}
+.article-body table{width:100%;max-width:100%;border-collapse:collapse;display:block;overflow-x:auto;margin:14px 0}
+.article-body th,.article-body td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.article-body blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--gold);background:#f7fafc;border-radius:0 10px 10px 0}
+
 </style>
 
 </head><body>
@@ -541,14 +553,82 @@
   return `<div class="article-video-embed"><iframe src="${esc(src)}" title="${esc(title||'Video bài viết 12A7')}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
  }
 
+ function safeArticleImageSrc(rawSrc){
+  const src=String(rawSrc||'').trim();
+  if(!src) return '';
+  if(/^\/?legacy-media\/[A-Za-z0-9._-]+$/i.test(src)) return src.replace(/^\/+/,'');
+  let url;
+  try{ url=new URL(src,location.href); }catch(error){ return ''; }
+  if(url.protocol!=='https:' || url.username || url.password) return '';
+  const host=url.hostname.toLowerCase();
+  if(url.origin===location.origin) return url.pathname.replace(/^\/+/,'');
+  if(host==='blogger.googleusercontent.com' ||
+     host.endsWith('.googleusercontent.com') ||
+     host==='static.xx.fbcdn.net'){
+   return url.href;
+  }
+  return '';
+ }
+
+ function sanitizeArticleNode(node){
+  if(node.nodeType===Node.TEXT_NODE){
+   return esc(node.nodeValue||'');
+  }
+  if(node.nodeType!==Node.ELEMENT_NODE) return '';
+
+  const tag=String(node.tagName||'').toLowerCase();
+  if(['script','style','object','embed','form','input','button','svg','math','noscript'].includes(tag)){
+   return '';
+  }
+
+  if(tag==='img'){
+   const src=safeArticleImageSrc(node.getAttribute('src'));
+   if(!src) return '';
+   const alt=node.getAttribute('alt')||'';
+   return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+  }
+
+  const inner=Array.from(node.childNodes).map(sanitizeArticleNode).join('');
+  const allowed=[
+   'p','br','hr','h1','h2','h3','h4','h5','h6',
+   'strong','b','em','i','u','s','del','sup','sub',
+   'ul','ol','li','blockquote','div','span',
+   'table','thead','tbody','tfoot','tr','th','td','a'
+  ];
+  if(!allowed.includes(tag)) return inner;
+
+  if(tag==='a'){
+   const href=String(node.getAttribute('href')||'').trim();
+   let url;
+   try{ url=new URL(href,location.href); }catch(error){ return inner; }
+   if(!['https:','http:'].includes(url.protocol) || url.username || url.password) return inner;
+   return `<a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+  }
+
+  if(tag==='br' || tag==='hr') return `<${tag}>`;
+  return `<${tag}>${inner}</${tag}>`;
+ }
+
  function renderRichContent(rawContent,usedSources){
+  // Extract and validate video iframes first, then sanitize Blogger HTML.
   const extracted=extractIframeEmbeds(rawContent,usedSources);
-  const embedByToken=new Map(extracted.embeds.map(item=>[item.token,item.src]));
-  const pieces=extracted.text.split(/(__A7_VIDEO_EMBED_\d+__)/g);
-  return pieces.map(piece=>{
-   if(embedByToken.has(piece)) return buildIframeHtml(embedByToken.get(piece),'Video trong nội dung bài viết');
-   return linkify(piece);
-  }).join('');
+  const doc=new DOMParser().parseFromString(
+   '<!doctype html><html><body><div id="a7-import-root">'+extracted.text+'</div></body></html>',
+   'text/html'
+  );
+  const root=doc.getElementById('a7-import-root');
+  let safeHtml=root
+   ? Array.from(root.childNodes).map(sanitizeArticleNode).join('')
+   : linkify(extracted.text);
+
+  extracted.embeds.forEach(item=>{
+   safeHtml=safeHtml.replace(
+    item.token,
+    buildIframeHtml(item.src,'Video trong nội dung bài viết')
+   );
+  });
+  // Keep paragraph breaks and headings from the Blogger source.
+  return safeHtml;
  }
 
  function renderVideoField(rawVideos,usedSources){
@@ -684,19 +764,48 @@
  }
  function loadNewsDetail(){
   A7.$('#article-back').href='index.html#tin-tuc';
-  A7.loadGViz('',(json,error)=>{
-   if(error||!json||!json.table){noArticle('Không thể kết nối dữ liệu bài viết.');return;}
-   const row=(json.table.rows||[]).find((item,index)=>{
-    const c=item.c||[];
-    return String(A7.parseCell(c[0])||index+1)===String(id);
+  A7.loadGViz('0',(json,error)=>{
+   if(error || !json || !json.table || !Array.isArray(json.table.rows)){
+    console.error('Lỗi tải chi tiết Tin tức từ Google Sheets GViz:',error);
+    noArticle('Không thể kết nối dữ liệu bài viết. Kiểm tra quyền xem bảng tính.');
+    return;
+   }
+
+   const table=json.table;
+   const headers=(table.cols||[]).map(col=>String(col && (col.label||col.id) || '').trim());
+   const column=(aliases,fallback)=>movementColumn(headers,aliases,fallback);
+   const col={
+    id:column(['ma bai viet','id bai viet','post id','uid','id'],0),
+    date:column(['ngay dang','ngay','date','published'],1),
+    author:column(['tac gia','nguoi dang','author'],2),
+    title:column(['tieu de','ten bai viet','title'],3),
+    summary:column(['tom tat','mo ta ngan','summary','excerpt'],4),
+    content:column(['noi dung html','noi dung','content','body'],5),
+    images:column(['anh','hinh anh','images','image'],6),
+    videos:column(['video','iframe','clip'], -1)
+   };
+   const value=(cells,index)=>index>=0 && cells[index] ? String(A7.parseCell(cells[index])||'').trim() : '';
+
+   let found=null;
+   (table.rows||[]).some((item,index)=>{
+    const cells=item && item.c ? item.c : [];
+    const rowId=value(cells,col.id) || String(index+1);
+    if(rowId===String(id)){found=cells;return true;}
+    return false;
    });
-   if(!row){noArticle('Không tìm thấy bài viết.');return;}
-   const c=row.c||[];
-   const images=parseImageLinks(A7.parseCell(c[6]));
-   const videos=A7.parseCell(c[7]);
-   renderArticle(A7.parseCell(c[3]),A7.parseCell(c[1]),A7.parseCell(c[2]),A7.parseCell(c[4]),A7.parseCell(c[5])||A7.parseCell(c[4]),images,videos);
+   if(!found){noArticle('Không tìm thấy bài viết này trong Google Sheets.');return;}
+
+   const title=value(found,col.title)||'Bài viết 12A7';
+   const date=value(found,col.date);
+   const author=value(found,col.author)||'Ban biên tập 12A7';
+   const summary=value(found,col.summary);
+   const content=value(found,col.content)||summary;
+   const images=parseImageLinks(value(found,col.images));
+   const videos=value(found,col.videos);
+   renderArticle(title,date,author,summary,content,images,videos);
   });
  }
+
  if(type==='gocxanh')loadMovement();
  else if(type==='baobai')loadBaoBai();
  else if(id)loadNewsDetail();
