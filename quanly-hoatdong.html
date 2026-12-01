@@ -20,6 +20,32 @@
 }
 </style>
 
+
+<style id="a7-admin-dashboard-polish">
+.page-heading{margin-bottom:22px}
+#staff-console{display:grid;gap:18px}
+#staff-console>.panel{padding:clamp(18px,2.3vw,26px)!important;border:1px solid #e3eaf0;border-radius:18px;box-shadow:0 8px 24px rgba(16,40,63,.045)}
+.admin-broadcast{display:grid;grid-template-columns:1fr 1.5fr;gap:13px;align-items:end}
+.admin-broadcast label{display:grid;gap:6px;color:#506779;font-size:11px;font-weight:800}
+.admin-broadcast label:nth-child(2){grid-row:span 2}
+.admin-broadcast input,.admin-broadcast textarea{width:100%;border:1px solid #dce5ea;border-radius:11px;padding:11px 12px;color:#233e54;background:#fbfcfd;font:inherit;font-size:12px;box-sizing:border-box}
+.admin-broadcast textarea{min-height:126px;resize:vertical}
+.admin-broadcast button{justify-self:start}
+.admin-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:16px 0}
+.admin-filters label{display:grid;gap:6px;color:#627687;font-size:10px;font-weight:800}
+.admin-filters input,.admin-filters select{width:100%;min-width:0;border:1px solid #dce5ea;border-radius:10px;padding:10px;color:#29465b;background:#fbfcfd;font:inherit;font-size:11px;box-sizing:border-box}
+.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #edf1f3;border-bottom:1px solid #edf1f3}
+.admin-table-wrap{margin-top:14px;border:1px solid #e6edf1;border-radius:13px;overflow:auto;background:#fff}
+.admin-table{min-width:900px;width:100%;border-collapse:separate;border-spacing:0}
+.admin-table th{position:sticky;top:0;background:#f3f6f8;color:#536b7d;font-size:9px;letter-spacing:.6px}
+.admin-table td{font-size:11px;color:#536879;vertical-align:top;max-width:260px;overflow-wrap:anywhere}
+.admin-table th,.admin-table td{padding:11px 12px;border-bottom:1px solid #edf1f3;text-align:left}
+.admin-table tbody tr:hover{background:#fbfcfd}
+#activity-status,#broadcast-status{margin-top:10px;font-size:11px}
+@media(max-width:850px){.admin-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-broadcast{grid-template-columns:1fr}.admin-broadcast label:nth-child(2){grid-row:auto}}
+@media(max-width:480px){.admin-filters{grid-template-columns:1fr}.admin-toolbar{align-items:stretch}.admin-toolbar>div{width:100%}.admin-toolbar button{flex:1}}
+</style>
+
 </head>
 <body>
 

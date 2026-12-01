@@ -12,6 +12,27 @@ const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1); // Render's reverse proxy; req.ip is resolved by Express.
 app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
+
+// Optional CORS for a Static Site that calls this API on a separate Render Web Service.
+// Keep the allow-list explicit; do not use wildcard origins for authenticated activity data.
+const ALLOWED_WEB_ORIGINS = String(process.env.CORS_ORIGINS || process.env.CORS_ORIGIN || '')
+  .split(',').map(value => value.trim()).filter(Boolean);
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  const allowed = Boolean(origin && ALLOWED_WEB_ORIGINS.includes(origin));
+  if (allowed) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Authorization,Content-Type');
+    res.setHeader('Access-Control-Max-Age', '86400');
+  }
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(allowed ? 204 : 403);
+  }
+  next();
+});
+
 app.use(express.json({ limit: '20kb' }));
 
 const PORT = Number(process.env.PORT || 3000);
