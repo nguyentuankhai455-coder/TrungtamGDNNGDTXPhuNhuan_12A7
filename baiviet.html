@@ -653,9 +653,7 @@
   // Extract and validate video iframes first, then sanitize Blogger HTML.
   const extracted=extractIframeEmbeds(rawContent,usedSources);
   const doc=new DOMParser().parseFromString(
-   '<!doctype html><html><body><div id="a7-import-root">'+extracted.text+'</div>
-<script src="assets/page-loader.js?v=original-2026-12-fix1" defer></script>
-</body></html>',
+   '<!doctype html><html><body><div id="a7-import-root">'+extracted.text+'</div></body></html>',
    'text/html'
   );
   const root=doc.getElementById('a7-import-root');
@@ -855,4 +853,5 @@
 })();
 </script>
 
+<script src="assets/page-loader.js?v=original-2026-12-fix1" defer></script>
 </body></html>
