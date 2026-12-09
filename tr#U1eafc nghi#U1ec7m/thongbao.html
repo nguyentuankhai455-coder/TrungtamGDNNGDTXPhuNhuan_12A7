@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10283f"><title>Thông báo & hoạt động tài khoản | 12A7</title>
+<link rel="icon" type="image/png" href="logo.png"><link rel="stylesheet" href="assets/site.css?v=member-header-fix-2">
+<style id="a7-member-pages-header-fix">
+.site-header,.site-header *{box-sizing:border-box}
+.site-header{width:100%;min-height:105px}
+.site-header .header-inner{width:min(1200px,calc(100% - 32px));min-height:105px;margin:0 auto}
+.site-header .brand{background:transparent!important;box-shadow:none!important;overflow:visible!important}
+.site-header .brand-mark{width:64px!important;height:64px!important;min-width:64px!important;max-width:64px!important;flex:0 0 64px!important;background:#fff!important;overflow:hidden!important}
+.site-header .brand-mark img{position:static!important;display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+.site-header .brand-copy{background:transparent!important;min-width:0!important}
+.site-header .brand-eyebrow,.site-header .brand-title,.site-header .brand-subtitle{background:transparent!important}
+.site-header .header-actions{width:auto!important;max-width:none!important;background:transparent!important}
+@media(max-width:600px){
+ .site-header .header-inner{width:calc(100% - 24px);padding:16px 0;align-items:flex-start;flex-direction:column}
+ .site-header .brand{max-width:100%!important;width:100%!important}
+ .site-header .brand-mark{width:54px!important;height:54px!important;min-width:54px!important;max-width:54px!important;flex-basis:54px!important}
+ .site-header .header-actions{width:100%!important;justify-content:flex-end}
+}
+</style>
+
+
+<style id="a7-sheet-notifications">
+/* Notifications — visual system aligned with the 12A7 navy / champagne theme */
+.notification-panel{padding:clamp(18px,2.5vw,28px)!important}
+.notification-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.notification-toolbar-copy{min-width:0}
+.notification-toolbar-copy .eyebrow{margin-bottom:5px}
+.notification-toolbar-copy h2{margin:0;color:var(--navy);font-size:clamp(20px,2.3vw,25px);letter-spacing:-.5px}
+.notification-toolbar-copy p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.6;max-width:700px}
+.notification-mark-all{white-space:nowrap;flex:0 0 auto}
+.notification-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.notification-stat{display:flex;align-items:center;gap:12px;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#fff,#f8fafb)}
+.notification-stat-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#edf3f7;color:var(--navy);font-size:17px}
+.notification-stat:nth-child(2) .notification-stat-icon{background:#fff3dc;color:#9b7029}
+.notification-stat:nth-child(3) .notification-stat-icon{background:#eaf5ef;color:#287b58}
+.notification-stat-copy{min-width:0;display:grid;gap:1px}
+.notification-stat-copy span{font-size:9px;font-weight:900;letter-spacing:1px;color:#7c8995;text-transform:uppercase;line-height:1.35}
+.notification-stat-copy strong{font-size:21px;line-height:1.2;color:var(--navy);font-variant-numeric:tabular-nums}
+#notification-list{display:grid;gap:13px}
+#notification-list .notification-item{position:relative;display:grid;grid-template-columns:50px minmax(0,1fr);align-items:start;gap:15px;padding:19px 20px;border:1px solid #e3e9ed;border-radius:18px;background:#fff;box-shadow:0 7px 20px rgba(16,40,63,.045);overflow:hidden;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+#notification-list .notification-item:hover{border-color:#cbd9e2;box-shadow:0 12px 26px rgba(16,40,63,.075);transform:translateY(-1px)}
+#notification-list .notification-item:before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:3px;border-radius:0 4px 4px 0;background:transparent}
+#notification-list .notification-item.unread{border-color:#ead9b9;background:linear-gradient(110deg,#fffdf8 0%,#fff 40%)}
+#notification-list .notification-item.unread:before{background:var(--gold)}
+.notification-symbol{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#edf3f7;color:var(--navy);font-size:20px;line-height:1}
+.notification-item.unread .notification-symbol{background:#fff0d5}
+.notification-copy{min-width:0}
+.notification-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}
+.notification-sheet-meta{display:flex;align-items:center;gap:7px;margin:0;color:#9b783e;font-size:10px;letter-spacing:1.15px;font-weight:900;text-transform:uppercase}
+.notification-state{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:5px 9px;border-radius:999px;background:#eef5f1;color:#287b58;font-size:10px;font-weight:900;letter-spacing:.2px}
+.notification-state.unread{background:#fff2dc;color:#9a6a1d}
+.notification-state-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.notification-copy h3{margin:0 0 8px;color:var(--navy);font-size:17px;line-height:1.35;font-weight:800}
+.notification-recipient{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 12px!important;color:#647687!important;font-size:11px!important}
+.notification-recipient-label{font-size:9px;font-weight:900;letter-spacing:.8px;color:#99a4ad;text-transform:uppercase}
+.notification-recipient-value{display:inline-flex;align-items:center;padding:4px 9px;border:1px solid #e5ebef;border-radius:999px;background:#f7f9fa;color:#536879;font-weight:700}
+.notification-content-box{padding:13px 15px;border:1px solid #edf0f2;border-radius:13px;background:#f8fafb}
+.notification-sheet-content{margin:0!important;color:#354b5d!important;font-size:14px!important;line-height:1.8!important;white-space:pre-line;overflow-wrap:anywhere}
+.notification-card-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}
+.notification-read-label{display:inline-flex;align-items:center;gap:6px;color:#287b58;font-size:11px;font-weight:900}
+.notification-read-label:before{content:"✓";width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:#eaf5ef;font-size:11px}
+.notification-mark-one{padding:9px 13px!important;border-radius:10px!important;font-size:11px!important}
+#notification-list .empty-state,#notification-list .loading-state{padding:34px 18px;border-radius:16px}
+.member-page-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}
+.member-page-grid>.panel{min-width:0}
+.member-support-title{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.member-support-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#edf3f7;color:var(--navy);font-size:16px}
+.privacy-notice{border:1px solid #e6edf1;border-radius:14px;background:#f8fafb;padding:15px 16px}
+.privacy-notice h3{margin:0 0 7px;color:var(--navy);font-size:13px}
+.privacy-notice p{margin:7px 0 0;color:#667786;font-size:11px;line-height:1.7}
+#member-page-alert:empty{display:none}
+@media(max-width:700px){
+ .notification-toolbar{align-items:flex-start;flex-direction:column}
+ .notification-mark-all{width:100%}
+ .notification-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .notification-stat{padding:11px 9px;gap:8px;align-items:flex-start;flex-direction:column}
+ .notification-stat-icon{width:31px;height:31px;flex-basis:31px;border-radius:10px;font-size:14px}
+ .notification-stat-copy span{font-size:8px;letter-spacing:.55px}
+ .notification-stat-copy strong{font-size:18px}
+ #notification-list .notification-item{grid-template-columns:38px minmax(0,1fr);gap:11px;padding:15px 13px}
+ .notification-symbol{width:38px;height:38px;border-radius:12px;font-size:17px}
+ .notification-card-top{align-items:flex-start}
+ .notification-sheet-meta{font-size:9px;letter-spacing:.7px}
+ .notification-state{padding:4px 7px;font-size:9px}
+ .notification-copy h3{font-size:15px}
+ .notification-content-box{padding:11px 12px}
+ .notification-sheet-content{font-size:13px!important}
+ .notification-card-footer{align-items:flex-start;flex-direction:column}
+ .member-page-grid{grid-template-columns:1fr}
+}
+@media(max-width:390px){
+ .notification-summary{grid-template-columns:1fr 1fr}
+ .notification-stat:last-child{grid-column:1/-1;flex-direction:row;align-items:center}
+}
+
+/* Account activity + privacy — page-scoped styles */
+.member-account-grid{grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:18px;align-items:stretch}
+.member-support-panel{min-width:0;padding:clamp(18px,2.2vw,24px)!important;border:1px solid #e5ebef!important;border-radius:19px!important;box-shadow:0 8px 24px rgba(16,40,63,.045)}
+.member-support-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.member-support-title{display:flex;align-items:center;gap:11px;margin:0}
+.member-support-title .member-support-icon{width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:#edf3f7;color:#193a55;font-size:18px}
+.member-support-title .privacy-icon{background:#fff3dc;color:#9a702d}
+.member-support-title .eyebrow{margin-bottom:3px}
+.member-support-title h2{margin:0;color:var(--navy);font-size:clamp(17px,2vw,20px);letter-spacing:-.35px}
+.member-count-pill{flex:0 0 auto;padding:6px 10px;border:1px solid #e2e9ed;border-radius:999px;background:#f7f9fa;color:#627485;font-size:10px;font-weight:800;white-space:nowrap}
+.member-support-description{margin:12px 0 15px;color:#71808d;font-size:12px;line-height:1.7}
+.member-activity-legend{display:flex;align-items:center;gap:7px;margin:0 0 11px;color:#82909b;font-size:10px;font-weight:700}
+.member-legend-dot{width:7px;height:7px;border-radius:50%;background:#4b9272;box-shadow:0 0 0 3px #eaf4ee}
+.member-activity-list{display:grid;gap:8px;max-height:430px;overflow:auto;padding:1px 3px 1px 1px}
+.member-activity-item{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start;gap:11px;padding:12px;border:1px solid #e9eef1;border-radius:13px;background:linear-gradient(120deg,#fff 0%,#fbfcfd 100%)}
+.member-activity-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#edf3f7;color:#21445e;font-size:15px;font-weight:800}
+.member-activity-icon.is-comment{background:#edf5f1;color:#327253}
+.member-activity-icon.is-reaction{background:#fff4e4;color:#9a6c25}
+.member-activity-main{min-width:0;display:grid;gap:4px}
+.member-activity-main strong{color:#18364e;font-size:12px;line-height:1.45}
+.member-activity-meta{display:flex;flex-wrap:wrap;gap:5px 10px;color:#8995a0;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.member-activity-post{display:inline-flex;align-items:center;padding:3px 7px;border-radius:6px;background:#f0f4f6;color:#607687;font-weight:700}
+.member-activity-empty{padding:22px 15px;border:1px dashed #dce5ea;border-radius:13px;background:#fafcfd;color:#758491;font-size:12px;line-height:1.7;text-align:center}
+.member-activity-empty strong{display:block;margin-bottom:4px;color:#37536a;font-size:13px}
+.member-activity-empty.is-error{border-color:#ead6d0;background:#fffaf8;color:#916052}
+.privacy-metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:4px 0 13px}
+.privacy-metric{display:flex;align-items:center;gap:9px;min-width:0;padding:11px;border:1px solid #e7edf0;border-radius:12px;background:#fafcfd}
+.privacy-metric-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:10px;background:#eaf4ee;color:#357454;font-weight:900}
+.privacy-ip-icon{background:#fff3df;color:#9b702d}
+.privacy-metric div{display:grid;gap:2px;min-width:0}
+.privacy-metric div span{font-size:9px;color:#8a97a1;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.privacy-metric div strong{font-size:12px;color:#29465b;overflow-wrap:anywhere}
+.privacy-consent-card{padding:14px;border:1px solid #eadfc8;border-radius:14px;background:linear-gradient(145deg,#fffdf8 0%,#fff 78%)}
+.privacy-consent-heading{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.privacy-consent-heading strong{color:#27435a;font-size:12px}
+.privacy-state-badge{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;background:#f0f3f5;color:#657786;font-size:9px;font-weight:900;white-space:nowrap}
+.privacy-state-badge.is-on{background:#eaf4ee;color:#2f7653}
+.privacy-state-badge.is-off{background:#fff1d9;color:#946a27}
+.privacy-status{margin:9px 0 12px;color:#667987;font-size:11px;line-height:1.7}
+.privacy-actions{display:flex;flex-wrap:wrap;gap:8px}
+.privacy-actions .btn{min-height:37px;padding:9px 12px;font-size:10px}
+.privacy-actions .btn:disabled{opacity:.55;cursor:wait}
+.privacy-facts{display:grid;gap:7px;margin:13px 0 0;padding-left:17px;color:#778693;font-size:10px;line-height:1.65}
+.privacy-facts li::marker{color:#c39b53}
+#member-page-alert:empty{display:none}
+@media(max-width:760px){
+ .member-account-grid{grid-template-columns:1fr}
+ .member-activity-list{max-height:360px}
+}
+@media(max-width:420px){
+ .member-support-head{align-items:flex-start}
+ .member-count-pill{margin-top:2px}
+ .privacy-metric-grid{grid-template-columns:1fr 1fr}
+ .privacy-actions{flex-direction:column}
+ .privacy-actions .btn{width:100%}
+}
+</style>
+
+
+<link rel="stylesheet" href="assets/page-loader.css?v=original-2026-12">
+</head>
+<body>
+<div id="a7-page-loader" class="a7-loader-visible" role="status" aria-live="polite" aria-label="Đang tải Cổng thông tin lớp 12A7" aria-hidden="false">
+  <div class="a7-loader-content">
+    <div class="a7-loader-logo-wrap">
+      <img class="a7-loader-logo" src="logo.png" alt="Logo lớp 12A7" width="88" height="88">
+    </div>
+    <div class="a7-loader-wordmark">
+      <p class="a7-loader-title">CỔNG THÔNG TIN LỚP 12A7</p>
+      <p class="a7-loader-subtitle">TRUNG TÂM GDNN – GDTX TÂN BÌNH · PHÂN HIỆU PHÚ NHUẬN</p>
+    </div>
+    <div class="a7-loader-spinner" aria-hidden="true"></div>
+    <p class="a7-loader-caption">ĐANG TẢI TRANG</p>
+  </div>
+</div>
+
+
+<div class="site-topline"></div>
+<header class="site-header" style="background:linear-gradient(125deg,#0b2035 0%,#123653 62%,#1a4d6c 100%);color:#fff;position:relative;overflow:hidden">
+ <div class="header-inner" style="max-width:1200px;margin:auto;padding:24px 24px 22px;display:flex;align-items:center;justify-content:space-between;gap:22px;position:relative;z-index:1">
+  <a class="brand" href="index.html" aria-label="Cổng thông tin lớp 12A7" style="display:flex;align-items:center;gap:16px;flex:0 1 auto;width:auto;min-width:0;max-width:calc(100% - 260px);background:transparent;color:#fff;text-decoration:none">
+   <div class="brand-mark" style="width:64px;height:64px;min-width:64px;max-width:64px;flex:0 0 64px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;line-height:0;border-radius:19px;position:relative">
+    <img src="logo.png?v=3" alt="Logo lớp 12A7" style="display:block;width:100%;height:100%;max-width:100%;object-fit:contain;position:static;margin:0;padding:0;border:0;background:#fff" onerror="this.parentElement.textContent='A7'">
+   </div>
+   <div class="brand-copy" style="min-width:0;background:transparent;color:#fff">
+    <div class="brand-eyebrow" style="font-size:10px;font-weight:800;letter-spacing:2.7px;color:#e7c98b;text-transform:uppercase;margin-bottom:3px">CLASS OF 2027 · THE LAST CHAPTER</div>
+    <h1 class="brand-title" style="margin:0;color:#fff;font-size:clamp(19px,2.3vw,26px);line-height:1.18;letter-spacing:.2px;font-weight:800">CỔNG THÔNG TIN LỚP 12A7</h1>
+    <p class="brand-subtitle" style="margin:6px 0 0;color:rgba(255,255,255,.78);font-size:12px;line-height:1.4">Trung tâm GDNN – GDTX Tân Bình · Phân hiệu Phú Nhuận</p>
+   </div>
+  </a>
+  <div class="header-actions" style="display:flex;align-items:center;gap:9px;flex-shrink:0">
+   <button class="auth-btn" type="button" data-auth-open="login">Đăng nhập</button>
+   <button class="auth-btn primary" type="button" data-auth-open="register">Đăng ký ↗</button>
+  </div>
+ </div>
+</header>
+<nav class="main-nav"><div class="nav-inner">
+<a class="nav-link" href="index.html">Trang chủ</a><a class="nav-link" href="baobai.html">Báo bài</a>
+<a class="nav-link" href="index.html#tin-tuc">Tin tức & sự kiện</a><a class="nav-link" href="hoctap.html">Góc học tập</a>
+<a class="nav-link" href="giaovien.html">Giáo viên</a><a class="nav-link" href="gocxanh.html">Góc xanh</a>
+<a class="nav-link" href="thanhvien.html">Thành viên</a><a class="nav-link" href="thuvien.html">Thư viện ảnh</a><a class="nav-link" href="credits.html">Credits</a>
+</div></nav>
+<main class="page-wrap">
+<section class="page-heading"><div class="section-kicker">Member center · 12A7</div><h1>Thông báo & hoạt động tài khoản</h1>
+<p>Nhận thông báo từ GVCN/Admin và theo dõi trạng thái đã đọc của tài khoản.</p></section>
+
+<div id="member-login-required" class="panel empty-state">Vui lòng đăng nhập tài khoản 12A7 để xem thông báo và lịch sử hoạt động.</div>
+<div id="member-content" hidden>
+ <section class="panel notification-panel">
+  <div class="notification-toolbar">
+   <div class="notification-toolbar-copy">
+    <div class="eyebrow">12A7 · NOTIFICATION CENTER</div>
+    <h2>Thông báo của bạn</h2>
+    <p>Tin nhắn từ GVCN/Admin được tập hợp tại đây. Trạng thái đã đọc được lưu riêng theo tài khoản của bạn.</p>
+   </div>
+   <button class="btn btn-outline notification-mark-all" type="button" id="mark-all-read">✓ Đánh dấu tất cả đã đọc</button>
+  </div>
+  <div class="notification-summary" aria-live="polite">
+   <div class="notification-stat"><span class="notification-stat-icon">▤</span><div class="notification-stat-copy"><span>Tổng thông báo</span><strong id="notification-total-count">—</strong></div></div>
+   <div class="notification-stat"><span class="notification-stat-icon">●</span><div class="notification-stat-copy"><span>Chưa đọc</span><strong id="notification-unread-count">—</strong></div></div>
+   <div class="notification-stat"><span class="notification-stat-icon">✓</span><div class="notification-stat-copy"><span>Đã đọc</span><strong id="notification-read-count">—</strong></div></div>
+  </div>
+  <div id="notification-list" class="notification-list"><div class="loading-state">Đang tải thông báo…</div></div>
+ </section>
+
+ <section class="section member-page-grid member-account-grid">
+  <div class="panel member-support-panel">
+   <div class="member-support-head">
+    <div class="member-support-title"><span class="member-support-icon">◷</span><div><div class="eyebrow">Account activity</div><h2>Hoạt động gần đây</h2></div></div>
+    <span class="member-count-pill" id="my-activity-count">Đang tải…</span>
+   </div>
+   <p class="member-support-description">Các thao tác trên tài khoản 12A7 được ghi nhận theo UID để bạn có thể kiểm tra lại hoạt động gần đây.</p>
+   <div class="member-activity-legend"><span class="member-legend-dot"></span> Nhật ký của riêng tài khoản đang đăng nhập</div>
+   <div id="my-activity-list" class="member-activity-list"><div class="loading-state">Đang tải hoạt động…</div></div>
+  </div>
+
+  <div class="panel member-support-panel privacy-panel">
+   <div class="member-support-title"><span class="member-support-icon privacy-icon">◇</span><div><div class="eyebrow">Privacy & transparency</div><h2>Quyền riêng tư</h2></div></div>
+   <p class="member-support-description">Bạn có quyền lựa chọn việc ghi nhận địa chỉ IP. Những hoạt động tài khoản cơ bản vẫn được lưu để hỗ trợ bảo mật và kiểm duyệt.</p>
+   <div class="privacy-metric-grid">
+    <div class="privacy-metric"><span class="privacy-metric-icon">✓</span><div><span>Nhật ký hoạt động</span><strong>Đang bật</strong></div></div>
+    <div class="privacy-metric"><span class="privacy-metric-icon privacy-ip-icon">⌖</span><div><span>Ghi nhận IP</span><strong id="privacy-ip-state">Đang kiểm tra</strong></div></div>
+   </div>
+   <div class="privacy-consent-card">
+    <div class="privacy-consent-heading"><strong>Lựa chọn ghi nhận địa chỉ IP</strong><span id="privacy-state-badge" class="privacy-state-badge">Đang kiểm tra</span></div>
+    <p id="privacy-status" class="privacy-status" aria-live="polite">Đang kiểm tra lựa chọn bảo mật…</p>
+    <div id="privacy-consent-controls" class="privacy-actions">
+     <button class="btn btn-gold" id="privacy-accept" type="button">Đồng ý ghi nhận IP</button>
+     <button class="btn btn-outline" id="privacy-decline" type="button">Không đồng ý ghi IP</button>
+    </div>
+   </div>
+   <ul class="privacy-facts">
+    <li>IP chỉ được lưu khi bạn chủ động đồng ý và có thể thu hồi bất cứ lúc nào.</li>
+    <li>Nếu không đồng ý, hệ thống vẫn ghi loại hoạt động và thời gian, không lưu IP.</li>
+    <li>Nhật ký được giới hạn thời gian lưu theo cấu hình máy chủ (mặc định 90 ngày).</li>
+    <li>Mật khẩu và nội dung bình luận không được sao chép vào nhật ký.</li>
+   </ul>
+  </div>
+ </section>
+ <div class="panel" id="staff-shortcut" hidden>
+  <div class="section-head"><div><div class="eyebrow">Staff tools</div><h2>Quản trị hoạt động</h2><p>Tra cứu nhật ký và gửi thông báo cho thành viên.</p></div>
+  <a href="quanly-hoatdong.html" class="btn btn-blue">Mở trang quản trị →</a></div>
+ </div>
+</div>
+<div id="member-page-alert" class="comment-status" role="status"></div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">12A7 · CLASS OF 2027</div><p>Giữ lại thanh xuân, viết tiếp hành trình.</p></div>
+<div><p>© 2026 Cổng thông tin lớp 12A7</p><p>Liên hệ: <a href="mailto:12a7.phanhieuttgdnngdtxtanbinh@gmail.com">12a7.phanhieuttgdnngdtxtanbinh@gmail.com</a></p></div></div></footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="api-config.js"></script>
+<script src="assets/app.js"></script>
+
+
+<script>
+(function(){
+ const A7=window.A7, $=A7.$;
+ const API=window.A7_API_BASE||location.origin;
+ const SHEET_URL=A7.TSV_NOTIFICATIONS;
+ const activityEvents={
+  login:{label:'Đăng nhập',icon:'↪',kind:'is-login'},
+  logout:{label:'Đăng xuất',icon:'⇥',kind:'is-login'},
+  register:{label:'Tạo tài khoản',icon:'＋',kind:'is-login'},
+  comment_create:{label:'Đăng bình luận',icon:'✎',kind:'is-comment'},
+  comment_delete:{label:'Xóa bình luận',icon:'⌫',kind:'is-comment'},
+  reaction_set:{label:'Thả cảm xúc',icon:'♡',kind:'is-reaction'},
+  reaction_remove:{label:'Gỡ cảm xúc',icon:'♡',kind:'is-reaction'}
+ };
+ const reactionNames={like:'Thích',love:'Yêu thích',haha:'Haha',wow:'Wow',support:'Cảm động'};
+ async function memberApi(path,options={}){
+  if(!user)throw new Error('Bạn chưa đăng nhập.');
+  const token=await user.getIdToken();
+  const response=await fetch(API+path,{...options,headers:{
+   'Content-Type':'application/json','Authorization':'Bearer '+token,...(options.headers||{})
+  }});
+  const data=await response.json().catch(()=>({}));
+  if(response.status===404)throw new Error('Không tìm thấy Member API. Hãy kiểm tra Render Web Service và địa chỉ trong api-config.js.');
+  if(!response.ok)throw new Error(data.error||('API '+response.status));
+  return data;
+ }
+ function formatActivityTime(value){
+  const date=new Date(Number(value));
+  return Number.isNaN(date.getTime())?'Thời gian không xác định':date.toLocaleString('vi-VN');
+ }
+ let user=null, db=null, readRef=null, readHandler=null, sheetItems=[];
+ let refreshTimer=null;
+
+ function normalize(value){
+  return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim().replace(/\s+/g,' ');
+ }
+ function recipientMatches(recipient){
+  const raw=String(recipient||'').trim();
+  if(!raw)return true;
+  const target=normalize(raw);
+  const allWords=['tat ca','ca lop','toan lop','12a7','hoc sinh 12a7','everyone','all','toan bo'];
+  if(allWords.some(word=>target.includes(normalize(word))))return true;
+  const identity=[user&&user.uid,user&&user.email,user&&user.displayName]
+    .filter(Boolean).map(normalize);
+  return raw.split(/[,;\n\r]+/).map(normalize).filter(Boolean)
+    .some(token=>identity.some(value=>value===token));
+ }
+ function makeId(serial,index){
+  return 'sheet_'+String(serial||index+1).replace(/[.#$[\]/]/g,'_').replace(/\s+/g,'_');
+ }
+ async function loadNotificationRows(){
+  let tsvError=null;
+  try{
+   const rows=await A7.fetchTSV(SHEET_URL);
+   if(rows && rows.length>1)return rows;
+   tsvError=new Error('TSV không có dòng thông báo.');
+  }catch(error){tsvError=error;}
+
+  try{
+   return await new Promise((resolve,reject)=>{
+    A7.loadGViz('278890008',(json,error)=>{
+     if(error){reject(error);return;}
+     try{
+      const table=json&&json.table;
+      if(!table){reject(new Error('Google Sheets không trả về bảng dữ liệu.'));return;}
+      const cols=Array.isArray(table.cols)?table.cols:[];
+      const headers=cols.map(col=>String((col&&(col.label||col.id))||''));
+      const width=Math.max(4,headers.length);
+      const rows=[headers];
+      (table.rows||[]).forEach(record=>{
+       const cells=Array.isArray(record&&record.c)?record.c:[];
+       rows.push(Array.from({length:width},(_,i)=>A7.parseCell(cells[i]||{})));
+      });
+      if(rows.length<=1){reject(new Error('Tab thông báo chưa có dòng dữ liệu.'));return;}
+      resolve(rows);
+     }catch(parseError){reject(parseError);}
+    });
+   });
+  }catch(gvizError){
+   throw new Error('Không đọc được Google Sheets. TSV: '+(tsvError&&tsvError.message||'không rõ lỗi')+'; GViz: '+(gvizError&&gvizError.message||'không rõ lỗi'));
+  }
+ }
+ async function loadSheet(){
+  $('#notification-list').innerHTML='<div class="loading-state">Đang tải thông báo từ Google Sheets…</div>';
+  try{
+   const rows=await loadNotificationRows();
+   if(!rows.length)throw new Error('Sheet chưa có dữ liệu.');
+   const header=rows[0].map(normalize);
+   const hasHeader=header.some(v=>['so thu tu','stt','nguoi gui','nguoi nhan','noi dung'].includes(v));
+   const data=hasHeader?rows.slice(1):rows;
+
+   sheetItems=data.map((row,index)=>{
+    const serial=String(row[0]||'').trim();
+    const sender=String(row[1]||'').trim();
+    const recipient=String(row[2]||'').trim();
+    const content=String(row[3]||'').trim();
+    if(!serial&&!sender&&!recipient&&!content)return null;
+    if(!recipientMatches(recipient))return null;
+    return {
+     id:makeId(serial,index),
+     serial:serial||String(index+1),
+     sender:sender||'Ban quản trị 12A7',
+     recipient:recipient||'Toàn lớp 12A7',
+     content
+    };
+   }).filter(Boolean);
+   if(sheetItems.every(item=>/^\d+$/.test(item.serial))){
+    sheetItems.sort((a,b)=>Number(b.serial)-Number(a.serial));
+   }else{
+    sheetItems.reverse();
+   }
+
+   if(!sheetItems.length){
+    $('#notification-list').innerHTML='<div class="empty-state">Hiện chưa có thông báo dành cho tài khoản của bạn.</div>';
+    updateNotificationSummary(null);
+    updateUnreadBadge();
+    return;
+   }
+   await renderNotifications();
+  }catch(error){
+   console.error('Google Sheets notification error:',error);
+   $('#notification-list').innerHTML='<div class="empty-state"><strong>Không tải được thông báo từ Google Sheets.</strong><br>Chi tiết: '+A7.esc(error&&error.message||error)+'<br>Hãy kiểm tra quyền xem công khai của trang tính và GID 278890008.</div>';
+  }
+ }
+ async function readSnapshot(){
+  return readRef ? await readRef.once('value') : null;
+ }
+ function updateNotificationSummary(snapshot){
+  const total=sheetItems.length;
+  const unread=sheetItems.filter(item=>!(snapshot&&snapshot.child(item.id).child('readAt').exists())).length;
+  const read=Math.max(0,total-unread);
+  const totalNode=$('#notification-total-count');
+  const unreadNode=$('#notification-unread-count');
+  const readNode=$('#notification-read-count');
+  if(totalNode)totalNode.textContent=String(total);
+  if(unreadNode)unreadNode.textContent=String(unread);
+  if(readNode)readNode.textContent=String(read);
+ }
+ function renderList(readSnapshot){
+  const box=$('#notification-list');
+  updateNotificationSummary(readSnapshot);
+  box.innerHTML=sheetItems.map(item=>{
+   const read=!!(readSnapshot&&readSnapshot.child(item.id).child('readAt').exists());
+   return `<article class="notification-item ${read?'read':'unread'}">
+    <div class="notification-symbol" aria-hidden="true">🔔</div>
+    <div class="notification-copy">
+     <div class="notification-card-top">
+      <div class="notification-sheet-meta">THÔNG BÁO <span>#${A7.esc(item.serial)}</span></div>
+      <span class="notification-state ${read?'':'unread'}"><span class="notification-state-dot"></span>${read?'ĐÃ ĐỌC':'CHƯA ĐỌC'}</span>
+     </div>
+     <h3>${A7.esc(item.sender)}</h3>
+     <p class="notification-recipient"><span class="notification-recipient-label">Người nhận</span><span class="notification-recipient-value">${A7.esc(item.recipient)}</span></p>
+     <div class="notification-content-box"><p class="notification-sheet-content">${A7.esc(item.content)}</p></div>
+     <div class="notification-card-footer">
+      ${!read?`<button class="btn btn-outline notification-mark-one" type="button" data-read="${A7.esc(item.id)}">✓ Đánh dấu đã đọc</button>`:'<span class="notification-read-label">Bạn đã xem thông báo này</span>'}
+     </div>
+    </div>
+   </article>`;
+  }).join('');
+ }
+ async function updateUnreadBadge(){
+  const snap=await readSnapshot();
+  const unread=sheetItems.filter(item=>!(snap&&snap.child(item.id).child('readAt').exists())).length;
+  updateNotificationSummary(snap);
+  const badge=document.getElementById('a7-nav-bell-count');
+  if(badge){
+   badge.textContent=unread>99?'99+':String(unread);
+   badge.hidden=unread===0;
+  }
+ }
+ async function renderNotifications(){
+  const snap=await readSnapshot();
+  renderList(snap);
+  updateUnreadBadge();
+ }
+ async function markRead(id){
+  if(!user||!readRef)return;
+  try{
+   await readRef.child(id+'/readAt').set(firebase.database.ServerValue.TIMESTAMP);
+   await renderNotifications();
+  }catch(error){
+   $('#member-page-alert').textContent='Không lưu được trạng thái đã đọc: '+error.message;
+  }
+ }
+ async function markAllRead(){
+  if(!readRef||!sheetItems.length)return;
+  try{
+   const snap=await readSnapshot();
+   const jobs=sheetItems
+    .filter(item=>!(snap&&snap.child(item.id).child('readAt').exists()))
+    .map(item=>readRef.child(item.id+'/readAt').set(firebase.database.ServerValue.TIMESTAMP));
+   await Promise.all(jobs);
+   await renderNotifications();
+  }catch(error){
+   $('#member-page-alert').textContent='Không thể đánh dấu tất cả đã đọc: '+error.message;
+  }
+ }
+ async function loadMyActivities(){
+  const box=$('#my-activity-list');
+  if(!box)return;
+  box.innerHTML='<div class="loading-state">Đang tải hoạt động…</div>';
+  try{
+   const data=await memberApi('/api/activity/me?limit=50');
+   const records=Array.isArray(data.records)?data.records:[];
+   const count=$('#my-activity-count');
+   if(count)count.textContent=records.length+' hoạt động';
+   if(!records.length){
+    box.innerHTML='<div class="member-activity-empty"><strong>Chưa có hoạt động được ghi nhận</strong>Các lần đăng nhập, đăng bình luận hoặc thả cảm xúc sau khi Member API được bật sẽ xuất hiện tại đây.</div>';
+    return;
+   }
+   box.innerHTML=records.map(item=>{
+    const meta=activityEvents[item.event]||{label:item.event||'Hoạt động',icon:'•',kind:''};
+    const extra=[];
+    if(item.postKey)extra.push('<span class="member-activity-post">'+A7.esc(item.postKey)+'</span>');
+    if(item.reaction)extra.push('<span>'+A7.esc(reactionNames[item.reaction]||item.reaction)+'</span>');
+    return `<article class="member-activity-item">
+      <span class="member-activity-icon ${meta.kind}" aria-hidden="true">${meta.icon}</span>
+      <div class="member-activity-main"><strong>${A7.esc(meta.label)}</strong>
+       <div class="member-activity-meta"><time>${A7.esc(formatActivityTime(item.createdAt))}</time>${extra.join('')}</div>
+      </div>
+     </article>`;
+   }).join('');
+  }catch(error){
+   const count=$('#my-activity-count');
+   if(count)count.textContent='Chưa kết nối';
+   box.innerHTML='<div class="member-activity-empty is-error"><strong>Chưa tải được nhật ký hoạt động</strong>'+A7.esc(error.message)+'<br>Kiểm tra Member API và cấu hình Firebase trên Render.</div>';
+  }
+ }
+ function updatePrivacyView(ipAudit){
+  const badge=$('#privacy-state-badge');
+  const metric=$('#privacy-ip-state');
+  const status=$('#privacy-status');
+  if(badge){
+   badge.textContent=ipAudit?'ĐÃ ĐỒNG Ý GHI IP':'CHƯA ĐỒNG Ý GHI IP';
+   badge.className='privacy-state-badge '+(ipAudit?'is-on':'is-off');
+  }
+  if(metric)metric.textContent=ipAudit?'Đã đồng ý':'Không lưu IP';
+  if(status)status.textContent=ipAudit
+   ?'Bạn đã đồng ý ghi nhận IP. Lựa chọn này có thể được thu hồi bất cứ lúc nào.'
+   :'Bạn chưa đồng ý ghi nhận IP. Các thao tác tài khoản vẫn được ghi nhận, nhưng địa chỉ IP sẽ không được lưu.';
+  const accept=$('#privacy-accept'),decline=$('#privacy-decline');
+  if(accept)accept.textContent=ipAudit?'Đã đồng ý ghi IP':'Đồng ý ghi nhận IP';
+  if(decline)decline.textContent=ipAudit?'Thu hồi đồng ý':'Không đồng ý ghi IP';
+ }
+ async function loadPrivacy(){
+  try{
+   const data=await memberApi('/api/privacy/status');
+   updatePrivacyView(data.ipAudit===true);
+  }catch(error){
+   const badge=$('#privacy-state-badge');
+   const status=$('#privacy-status');
+   const metric=$('#privacy-ip-state');
+   if(badge){badge.textContent='Chưa xác định';badge.className='privacy-state-badge';}
+   if(metric)metric.textContent='Chưa xác định';
+   if(status)status.textContent='Chưa kiểm tra được lựa chọn bảo mật: '+error.message;
+  }
+ }
+ async function setPrivacy(value){
+  const accept=$('#privacy-accept'),decline=$('#privacy-decline');
+  if(accept)accept.disabled=true;if(decline)decline.disabled=true;
+  const previous=$('#privacy-status').textContent;
+  $('#privacy-status').textContent='Đang lưu lựa chọn bảo mật…';
+  try{
+   const data=await memberApi('/api/privacy/consent',{method:'POST',body:JSON.stringify({ipAudit:value})});
+   updatePrivacyView(data.ipAudit===true);
+   $('#privacy-status').textContent=data.ipAudit
+    ?'Đã lưu lựa chọn đồng ý. Các hoạt động phát sinh sau thời điểm này có thể kèm địa chỉ IP.'
+    :'Đã lưu lựa chọn không ghi IP. Địa chỉ IP trước đây của tài khoản (nếu có) đã được xóa khỏi nhật ký.';
+  }catch(error){
+   $('#privacy-status').textContent='Không lưu được lựa chọn: '+error.message;
+  }finally{
+   if(accept)accept.disabled=false;if(decline)decline.disabled=false;
+  }
+ }
+ function attach(userValue){
+  if(readRef&&readHandler)readRef.off('value',readHandler);
+  if(refreshTimer)clearInterval(refreshTimer);
+  readRef=null;readHandler=null;refreshTimer=null;user=userValue||null;
+  const isMember=!!(user&&!user.isAnonymous);
+  $('#member-login-required').hidden=isMember;
+  $('#member-content').hidden=!isMember;
+  if(!isMember){
+   const activity=$('#my-activity-list');if(activity)activity.innerHTML='<div class="member-activity-empty">Đăng nhập để xem nhật ký hoạt động của tài khoản.</div>';
+   const count=$('#my-activity-count');if(count)count.textContent='—';
+   return;
+  }
+
+  db=firebase.database();
+  readRef=db.ref('notifications/'+user.uid);
+  readHandler=()=>renderNotifications();
+  readRef.on('value',readHandler,error=>{
+   $('#notification-list').innerHTML='<div class="empty-state">Firebase không đọc được trạng thái thông báo: '+A7.esc(error.message)+'</div>';
+  });
+
+  loadSheet();
+  loadMyActivities();
+  loadPrivacy();
+  refreshTimer=setInterval(loadSheet,90000);
+ }
+ document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-read]');
+  if(button)markRead(button.dataset.read);
+ });
+ $('#mark-all-read').addEventListener('click',markAllRead);
+ $('#privacy-accept').addEventListener('click',()=>setPrivacy(true));
+ $('#privacy-decline').addEventListener('click',()=>setPrivacy(false));
+
+ if(!window.firebase||!firebase.auth||!firebase.database){
+  $('#member-login-required').textContent='Không tải được Firebase Authentication/Database SDK.';
+  return;
+ }
+ firebase.auth().onAuthStateChanged(attach);
+})();
+</script>
+
+
+<script src="assets/page-loader.js?v=original-2026-12" defer></script>
+</body></html>
