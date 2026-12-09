@@ -7,8 +7,48 @@
 <title>Thành viên | 12A7</title>
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="assets/site.css?v=logo-fix-2">
+
+<link rel="stylesheet" href="assets/page-loader.css?v=original-2026-12-fix1">
 </head>
 <body>
+<div id="a7-page-loader" class="a7-loader-visible" role="status" aria-live="polite" aria-label="Đang tải Cổng thông tin lớp 12A7" aria-hidden="false">
+  <div class="a7-loader-content">
+    <div class="a7-loader-logo-wrap">
+      <img class="a7-loader-logo" src="logo.png" alt="Logo lớp 12A7" width="88" height="88">
+    </div>
+    <div class="a7-loader-wordmark">
+      <p class="a7-loader-title">CỔNG THÔNG TIN LỚP 12A7</p>
+      <p class="a7-loader-subtitle">TRUNG TÂM GDNN – GDTX TÂN BÌNH · PHÂN HIỆU PHÚ NHUẬN</p>
+    </div>
+    <div class="a7-loader-spinner" aria-hidden="true"></div>
+    <p class="a7-loader-caption">ĐANG TẢI TRANG</p>
+  </div>
+</div>
+<script>
+/* Inline fail-safe: dismiss the loader even if the external loader script is delayed or unavailable. */
+(function () {
+  var loader = document.getElementById('a7-page-loader');
+  if (!loader || loader.getAttribute('data-a7-failsafe') === '1') return;
+  loader.setAttribute('data-a7-failsafe', '1');
+  var startedAt = Date.now();
+  var finished = false;
+  function dismiss() {
+    if (finished) return;
+    finished = true;
+    var wait = Math.max(0, 650 - (Date.now() - startedAt));
+    window.setTimeout(function () {
+      loader.classList.add('a7-loader-leaving');
+      loader.classList.remove('a7-loader-visible');
+      loader.setAttribute('aria-hidden', 'true');
+      window.setTimeout(function () { loader.style.display = 'none'; }, 430);
+    }, wait);
+  }
+  if (document.readyState === 'complete') dismiss();
+  else window.addEventListener('load', dismiss, { once: true });
+  window.setTimeout(dismiss, 4800);
+})();
+</script>
+
 
 <div class="site-topline"></div>
 <header class="site-header">
@@ -73,5 +113,7 @@
 <script src="assets/app.js"></script>
 
 
+
+<script src="assets/page-loader.js?v=original-2026-12-fix1" defer></script>
 </body>
 </html>
