@@ -536,7 +536,28 @@
       link.classList.toggle('active',active);
     });
   }
+  function initUniversalStickyNav(){
+    const nav=document.querySelector('.main-nav');
+    if(!nav || nav.dataset.a7FixedReady==='1') return;
+    nav.dataset.a7FixedReady='1';
+    const spacer=document.createElement('div');
+    spacer.className='a7-nav-spacer';
+    nav.parentNode.insertBefore(spacer,nav);
+    let threshold=0, ticking=false;
+    const measure=()=>{ if(!nav.classList.contains('a7-nav-fixed')) threshold=spacer.getBoundingClientRect().top+window.scrollY; };
+    const update=()=>{
+      const shouldFix=window.scrollY>=threshold;
+      nav.classList.toggle('a7-nav-fixed',shouldFix);
+      spacer.style.height=shouldFix ? nav.offsetHeight+'px' : '0px';
+      ticking=false;
+    };
+    measure(); update();
+    window.addEventListener('scroll',()=>{ if(!ticking){ticking=true;window.requestAnimationFrame(update);} },{passive:true});
+    window.addEventListener('resize',()=>{measure();update();},{passive:true});
+    window.addEventListener('load',()=>{measure();update();},{once:true});
+  }
   function mount(){
+    initUniversalStickyNav();
     injectAuth();
     ensureA7NotificationMenuLink();
     setActiveNav();

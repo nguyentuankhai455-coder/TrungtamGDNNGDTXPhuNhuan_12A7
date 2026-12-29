@@ -4,18 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10283f">
-<title>Báo bài | 12A7</title>
+<title>Trung tâm báo bài | 12A7</title>
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="assets/site.css?v=logo-fix-2">
-
-<link rel="stylesheet" href="assets/page-loader.css?v=original-2026-12-fix1">
+<link rel="stylesheet" href="assets/site.css?v=nav-sticky-fix-1">
+<link rel="stylesheet" href="assets/homework.css?v=02-02">
+<link rel="stylesheet" href="assets/page-loader.css?v=original-2026-12">
 </head>
 <body>
 <div id="a7-page-loader" class="a7-loader-visible" role="status" aria-live="polite" aria-label="Đang tải Cổng thông tin lớp 12A7" aria-hidden="false">
   <div class="a7-loader-content">
-    <div class="a7-loader-logo-wrap">
-      <img class="a7-loader-logo" src="logo.png" alt="Logo lớp 12A7" width="88" height="88">
-    </div>
+    <div class="a7-loader-logo-wrap"><img class="a7-loader-logo" src="logo.png" alt="Logo lớp 12A7" width="88" height="88"></div>
     <div class="a7-loader-wordmark">
       <p class="a7-loader-title">CỔNG THÔNG TIN LỚP 12A7</p>
       <p class="a7-loader-subtitle">TRUNG TÂM GDNN – GDTX TÂN BÌNH · PHÂN HIỆU PHÚ NHUẬN</p>
@@ -24,31 +22,6 @@
     <p class="a7-loader-caption">ĐANG TẢI TRANG</p>
   </div>
 </div>
-<script>
-/* Inline fail-safe: dismiss the loader even if the external loader script is delayed or unavailable. */
-(function () {
-  var loader = document.getElementById('a7-page-loader');
-  if (!loader || loader.getAttribute('data-a7-failsafe') === '1') return;
-  loader.setAttribute('data-a7-failsafe', '1');
-  var startedAt = Date.now();
-  var finished = false;
-  function dismiss() {
-    if (finished) return;
-    finished = true;
-    var wait = Math.max(0, 650 - (Date.now() - startedAt));
-    window.setTimeout(function () {
-      loader.classList.add('a7-loader-leaving');
-      loader.classList.remove('a7-loader-visible');
-      loader.setAttribute('aria-hidden', 'true');
-      window.setTimeout(function () { loader.style.display = 'none'; }, 430);
-    }, wait);
-  }
-  if (document.readyState === 'complete') dismiss();
-  else window.addEventListener('load', dismiss, { once: true });
-  window.setTimeout(dismiss, 4800);
-})();
-</script>
-
 
 <div class="site-topline"></div>
 <header class="site-header">
@@ -71,6 +44,7 @@
   <div class="nav-inner">
     <a class="nav-link" href="index.html">Trang chủ</a>
     <a class="nav-link" href="baobai.html">Báo bài</a>
+    <a class="nav-link" href="lich.html">Lịch học & hoạt động</a>
     <a class="nav-link" href="index.html#tin-tuc">Tin tức & sự kiện</a>
     <a class="nav-link" href="hoctap.html">Góc học tập</a>
     <a class="nav-link" href="giaovien.html">Giáo viên</a>
@@ -81,54 +55,78 @@
   </div>
 </nav>
 
-<main class="page-wrap">
+<main class="page-wrap homework-page">
+  <section class="page-heading homework-hero">
+    <div class="section-kicker">Learning desk · Homework Center</div>
+    <h1>Trung tâm báo bài</h1>
+    <p>Theo dõi nhiệm vụ học tập theo ngày và môn học; tra cứu lại nội dung đã giao bất cứ lúc nào.</p>
+  </section>
 
-<section class="page-heading"><div class="section-kicker">Learning desk · 12A7</div><h1>Bảng báo bài</h1><p>Theo dõi nội dung học tập và nhiệm vụ được cập nhật theo ngày.</p></section>
-<section class="panel">
-  <div class="section-head"><div><h2>Báo bài hằng ngày</h2><p>Nguồn dữ liệu: Google Sheets · cập nhật trực tiếp.</p></div><span class="eyebrow">CLASSROOM</span></div>
-  <div class="table-wrap"><table class="data-table"><thead><tr><th>NGÀY GIAO</th><th>MÔN HỌC</th><th>NỘI DUNG TÓM TẮT</th></tr></thead><tbody id="baobai-body"><tr><td colspan="3" class="loading-state">Đang tải dữ liệu…</td></tr></tbody></table></div>
-</section>
+  <section class="homework-stats" aria-label="Tổng quan báo bài">
+    <article class="hw-stat"><span class="hw-stat-icon" aria-hidden="true">▤</span><div><strong id="hw-stat-total">—</strong><span>Tổng nhiệm vụ</span></div></article>
+    <article class="hw-stat"><span class="hw-stat-icon" aria-hidden="true">✎</span><div><strong id="hw-stat-subjects">—</strong><span>Môn học</span></div></article>
+    <article class="hw-stat"><span class="hw-stat-icon" aria-hidden="true">◷</span><div><strong id="hw-stat-latest">—</strong><span>Ngày cập nhật mới nhất</span></div></article>
+  </section>
 
+  <section class="panel homework-panel">
+    <div class="section-head homework-section-head">
+      <div><h2>Báo bài hằng ngày</h2><p>Dữ liệu được đồng bộ trực tiếp từ Google Sheets của lớp.</p></div>
+      <span class="eyebrow">12A7 · CLASSROOM</span>
+    </div>
+
+    <div class="hw-tools">
+      <label class="hw-search-wrap" for="hw-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="hw-search" type="search" placeholder="Tìm nội dung, môn học hoặc ngày giao…" autocomplete="off">
+      </label>
+      <label class="hw-select-label" for="hw-subject"><span>Môn học</span>
+        <select id="hw-subject"><option value="">Tất cả môn học</option></select>
+      </label>
+      <label class="hw-select-label" for="hw-sort"><span>Sắp xếp</span>
+        <select id="hw-sort"><option value="newest">Mới nhất trước</option><option value="oldest">Cũ nhất trước</option></select>
+      </label>
+    </div>
+
+    <div class="hw-filter-row">
+      <div class="hw-range-filters" role="group" aria-label="Lọc theo thời gian">
+        <button class="hw-filter active" type="button" data-range="all" aria-pressed="true">Tất cả</button>
+        <button class="hw-filter" type="button" data-range="7" aria-pressed="false">7 ngày gần đây</button>
+        <button class="hw-filter" type="button" data-range="30" aria-pressed="false">30 ngày gần đây</button>
+        <button class="hw-filter" type="button" data-range="older" aria-pressed="false">Lịch sử</button>
+      </div>
+      <div class="hw-view-switch" role="group" aria-label="Kiểu hiển thị">
+        <button type="button" class="active" data-view="cards" aria-pressed="true">Dạng thẻ</button>
+        <button type="button" data-view="table" aria-pressed="false">Dạng bảng</button>
+      </div>
+    </div>
+
+    <div class="hw-date-filters">
+      <label for="hw-from">Từ ngày <input type="date" id="hw-from"></label>
+      <label for="hw-to">Đến ngày <input type="date" id="hw-to"></label>
+      <button type="button" id="hw-reset" class="hw-reset">Xóa bộ lọc</button>
+      <span id="hw-result-count" class="hw-result-count" aria-live="polite">Đang tải dữ liệu…</span>
+    </div>
+
+    <div id="homework-list" class="homework-list" aria-live="polite" aria-busy="true">
+      <div class="hw-loading"><span class="hw-spinner" aria-hidden="true"></span><strong>Đang đồng bộ báo bài…</strong><span>Đang kết nối Google Sheets của lớp 12A7.</span></div>
+    </div>
+  </section>
+
+  <p class="hw-footnote">Mỗi mục báo bài vẫn liên kết đến trang chi tiết hiện có. Các tài liệu được nhận diện từ đường dẫn đính kèm trong nội dung do lớp cung cấp.</p>
 </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <div>
-      <div class="footer-brand">12A7 · CLASS OF 2027</div>
-      <p>Giữ lại thanh xuân, viết tiếp hành trình.</p>
-    </div>
-    <div>
-      <p>© 2026 Cổng thông tin lớp 12A7</p>
-      <p>Liên hệ: <a href="mailto:12a7.phanhieuttgdnngdtxtanbinh@gmail.com">12a7.phanhieuttgdnngdtxtanbinh@gmail.com</a></p>
-    </div>
+    <div><div class="footer-brand">12A7 · CLASS OF 2027</div><p>Giữ lại thanh xuân, viết tiếp hành trình.</p></div>
+    <div><p>© 2026 Cổng thông tin lớp 12A7</p><p>Liên hệ: <a href="mailto:12a7.phanhieuttgdnngdtxtanbinh@gmail.com">12a7.phanhieuttgdnngdtxtanbinh@gmail.com</a></p></div>
   </div>
 </footer>
 <div class="lightbox" id="a7-lightbox" onclick="this.classList.remove('open')"><img alt="Ảnh phóng to" id="a7-lightbox-img"></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-<script src="assets/app.js"></script>
-
-
-<script>
-(async function(){
- const A7=window.A7, body=A7.$('#baobai-body');
- try{
-  const rows=await A7.fetchTSV(A7.TSV_BAOBAI);
-  if(rows.length<=1){body.innerHTML='<tr><td colspan="3">Chưa có thông tin báo bài.</td></tr>';return;}
-  let out='';
-  for(let i=rows.length-1;i>=1;i--){
-   const c=rows[i]||[],date=c[0]||'',subject=c[1]||'',content=c[2]||'';
-   if(!date&&!subject&&!content)continue;
-   const short=content.replace(/\n/g,' · ');
-   out+=`<tr><td><b>${A7.esc(date||'Chưa cập nhật')}</b></td><td><a href="baiviet.html?type=baobai&row=${i}">${A7.esc(subject||'Chung')}</a></td><td><a href="baiviet.html?type=baobai&row=${i}">${A7.esc(short.slice(0,130)||'Xem chi tiết')}</a></td></tr>`;
-  }
-  body.innerHTML=out||'<tr><td colspan="3">Chưa có thông tin báo bài.</td></tr>';
- }catch(e){console.error(e);body.innerHTML='<tr><td colspan="3">Không thể kết nối Google Sheets. Kiểm tra đường dẫn xuất bản TSV.</td></tr>';}
-})();
-</script>
-
-
-<script src="assets/page-loader.js?v=original-2026-12-fix1" defer></script>
+<script src="assets/app.js?v=02-02-homework"></script>
+<script src="assets/homework.js?v=02-02"></script>
+<script src="assets/page-loader.js?v=original-2026-12" defer></script>
 </body>
 </html>

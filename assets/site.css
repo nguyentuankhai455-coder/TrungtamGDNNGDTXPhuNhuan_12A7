@@ -30,7 +30,8 @@ button{cursor:pointer}
 .auth-btn:hover{background:rgba(255,255,255,.17);transform:translateY(-1px)}
 .auth-btn.primary{background:var(--gold);border-color:var(--gold);color:#172b3d}
 .auth-btn.primary:hover{background:#edc77d}
-.main-nav{background:#0a1e31;position:sticky;top:0;z-index:50;box-shadow:0 8px 22px rgba(8,27,45,.13);border-bottom:1px solid rgba(215,169,87,.65)}
+.main-nav{background:#0a1e31;position:relative;z-index:9999;box-shadow:0 8px 22px rgba(8,27,45,.13);border-bottom:1px solid rgba(215,169,87,.65)}
+.main-nav.a7-nav-fixed{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:99999!important}
 .nav-inner{max-width:1200px;margin:auto;display:flex;align-items:center;gap:2px;padding:0 16px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(215,169,87,.45) transparent}
 .nav-link{display:inline-flex;align-items:center;min-height:52px;padding:0 14px;white-space:nowrap;color:rgba(255,255,255,.78);font-size:11px;font-weight:800;letter-spacing:.55px;text-transform:uppercase;border-bottom:2px solid transparent;transition:.18s}
 .nav-link:hover,.nav-link.active{color:#f4d99d;border-bottom-color:var(--gold);background:rgba(255,255,255,.035)}
@@ -347,3 +348,6 @@ button{cursor:pointer}
 .nav-bell-icon{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav-bell-badge{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#dc4b52;color:#fff;font-size:9px;line-height:1;font-weight:900;border:1px solid #0a1e31}
 .nav-bell-badge[hidden]{display:none}
+
+/* 12A7 universal fixed navigation fallback */
+.a7-nav-spacer{display:block;width:100%;height:0;pointer-events:none}

@@ -5,6 +5,14 @@
   if (!loader || window.__A7_PAGE_LOADER__) return;
   window.__A7_PAGE_LOADER__ = true;
 
+  var caption = loader.querySelector('.a7-loader-caption');
+  function updateCaption(pathname) {
+    var isArticlePage = /(?:^|\/)baiviet\.html$/i.test(pathname || window.location.pathname);
+    if (caption) caption.textContent = isArticlePage ? 'ĐANG TẢI BÀI VIẾT' : 'ĐANG TẢI TRANG';
+    loader.setAttribute('aria-label', isArticlePage ? 'Đang tải bài viết 12A7' : 'Đang tải Cổng thông tin lớp 12A7');
+  }
+  updateCaption(window.location.pathname);
+
   var startedAt = Date.now();
   var MIN_VISIBLE_MS = 680;
   var MAX_VISIBLE_MS = 4800;
@@ -58,6 +66,7 @@
     if (destination.origin !== window.location.origin) return;
     if (destination.pathname === window.location.pathname && destination.search === window.location.search) return;
     event.preventDefault();
+    updateCaption(destination.pathname);
     show();
     window.setTimeout(function () { window.location.assign(destination.href); }, 105);
   }, true);

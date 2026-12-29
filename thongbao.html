@@ -95,6 +95,22 @@
  .notification-stat:last-child{grid-column:1/-1;flex-direction:row;align-items:center}
 }
 
+
+/* 02.04 Notice Center — local search and read-state filters */
+.notification-controls{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:12px;align-items:center;margin:0 0 16px}
+.notification-search{position:relative;min-width:0}
+.notification-search .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.notification-search input{width:100%;min-height:44px;padding:11px 14px 11px 42px;border:1px solid #dfe7ec;border-radius:12px;background:#fbfcfd;color:var(--navy);font:inherit;font-size:13px;outline:none;transition:border-color .18s ease,box-shadow .18s ease}
+.notification-search input:focus{border-color:#9db4c5;box-shadow:0 0 0 3px rgba(48,91,120,.10)}
+.notification-search:before{content:"⌕";position:absolute;left:14px;top:7px;color:#718596;font-size:23px;line-height:1}
+.notification-filter{display:flex;flex-wrap:wrap;gap:6px;padding:4px;border:1px solid #e5ebef;border-radius:12px;background:#f6f8f9}
+.notification-filter button{min-height:34px;padding:7px 11px;border:0;border-radius:9px;background:transparent;color:#687b8b;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.notification-filter button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 2px 7px rgba(16,40,63,.09)}
+.notification-results{display:flex;justify-content:space-between;gap:10px;margin:-5px 2px 12px;color:#87939d;font-size:10px}
+.notification-results strong{color:#536b7d}
+.notification-filter-empty{padding:30px 18px;border:1px dashed #dce5ea;border-radius:15px;background:#fafcfd;text-align:center;color:#748492;font-size:12px;line-height:1.7}
+@media(max-width:760px){.notification-controls{grid-template-columns:1fr}.notification-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.notification-filter button{padding:8px 5px}}
+
 /* Account activity + privacy — page-scoped styles */
 .member-account-grid{grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:18px;align-items:stretch}
 .member-support-panel{min-width:0;padding:clamp(18px,2.2vw,24px)!important;border:1px solid #e5ebef!important;border-radius:19px!important;box-shadow:0 8px 24px rgba(16,40,63,.045)}
@@ -154,7 +170,7 @@
 </style>
 
 
-<link rel="stylesheet" href="assets/page-loader.css?v=original-2026-12-fix1">
+<link rel="stylesheet" href="assets/page-loader.css?v=original-2026-12">
 </head>
 <body>
 <div id="a7-page-loader" class="a7-loader-visible" role="status" aria-live="polite" aria-label="Đang tải Cổng thông tin lớp 12A7" aria-hidden="false">
@@ -170,30 +186,6 @@
     <p class="a7-loader-caption">ĐANG TẢI TRANG</p>
   </div>
 </div>
-<script>
-/* Inline fail-safe: dismiss the loader even if the external loader script is delayed or unavailable. */
-(function () {
-  var loader = document.getElementById('a7-page-loader');
-  if (!loader || loader.getAttribute('data-a7-failsafe') === '1') return;
-  loader.setAttribute('data-a7-failsafe', '1');
-  var startedAt = Date.now();
-  var finished = false;
-  function dismiss() {
-    if (finished) return;
-    finished = true;
-    var wait = Math.max(0, 650 - (Date.now() - startedAt));
-    window.setTimeout(function () {
-      loader.classList.add('a7-loader-leaving');
-      loader.classList.remove('a7-loader-visible');
-      loader.setAttribute('aria-hidden', 'true');
-      window.setTimeout(function () { loader.style.display = 'none'; }, 430);
-    }, wait);
-  }
-  if (document.readyState === 'complete') dismiss();
-  else window.addEventListener('load', dismiss, { once: true });
-  window.setTimeout(dismiss, 4800);
-})();
-</script>
 
 
 <div class="site-topline"></div>
@@ -215,12 +207,20 @@
   </div>
  </div>
 </header>
-<nav class="main-nav"><div class="nav-inner">
-<a class="nav-link" href="index.html">Trang chủ</a><a class="nav-link" href="baobai.html">Báo bài</a>
-<a class="nav-link" href="index.html#tin-tuc">Tin tức & sự kiện</a><a class="nav-link" href="hoctap.html">Góc học tập</a>
-<a class="nav-link" href="giaovien.html">Giáo viên</a><a class="nav-link" href="gocxanh.html">Góc xanh</a>
-<a class="nav-link" href="thanhvien.html">Thành viên</a><a class="nav-link" href="thuvien.html">Thư viện ảnh</a><a class="nav-link" href="credits.html">Credits</a>
-</div></nav>
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a class="nav-link" href="index.html">Trang chủ</a>
+    <a class="nav-link" href="baobai.html">Báo bài</a>
+    <a class="nav-link" href="lich.html">Lịch học & hoạt động</a>
+    <a class="nav-link" href="index.html#tin-tuc">Tin tức & sự kiện</a>
+    <a class="nav-link" href="hoctap.html">Góc học tập</a>
+    <a class="nav-link" href="giaovien.html">Giáo viên</a>
+    <a class="nav-link" href="gocxanh.html">Góc xanh</a>
+    <a class="nav-link" href="thanhvien.html">Thành viên</a>
+    <a class="nav-link" href="thuvien.html">Thư viện ảnh</a>
+    <a class="nav-link" href="credits.html">Credits</a>
+  </div>
+</nav>
 <main class="page-wrap">
 <section class="page-heading"><div class="section-kicker">Member center · 12A7</div><h1>Thông báo & hoạt động tài khoản</h1>
 <p>Nhận thông báo từ GVCN/Admin và theo dõi trạng thái đã đọc của tài khoản.</p></section>
@@ -241,6 +241,18 @@
    <div class="notification-stat"><span class="notification-stat-icon">●</span><div class="notification-stat-copy"><span>Chưa đọc</span><strong id="notification-unread-count">—</strong></div></div>
    <div class="notification-stat"><span class="notification-stat-icon">✓</span><div class="notification-stat-copy"><span>Đã đọc</span><strong id="notification-read-count">—</strong></div></div>
   </div>
+  <div class="notification-controls" aria-label="Công cụ tìm kiếm thông báo">
+   <label class="notification-search">
+    <span class="sr-only">Tìm trong thông báo</span>
+    <input id="notification-search" type="search" autocomplete="off" placeholder="Tìm theo người gửi, nội dung hoặc người nhận…">
+   </label>
+   <div class="notification-filter" role="group" aria-label="Lọc trạng thái thông báo">
+    <button type="button" data-notice-filter="all" aria-pressed="true">Tất cả</button>
+    <button type="button" data-notice-filter="unread" aria-pressed="false">Chưa đọc</button>
+    <button type="button" data-notice-filter="read" aria-pressed="false">Đã đọc</button>
+   </div>
+  </div>
+  <div class="notification-results" aria-live="polite"><span id="notification-visible-count">Đang chuẩn bị danh sách…</span><span>Tìm kiếm không phân biệt dấu</span></div>
   <div id="notification-list" class="notification-list"><div class="loading-state">Đang tải thông báo…</div></div>
  </section>
 
@@ -299,6 +311,7 @@
  const A7=window.A7, $=A7.$;
  const API=window.A7_API_BASE||location.origin;
  const SHEET_URL=A7.TSV_NOTIFICATIONS;
+ let noticeFilter='all', noticeQuery='';
  const activityEvents={
   login:{label:'Đăng nhập',icon:'↪',kind:'is-login'},
   logout:{label:'Đăng xuất',icon:'⇥',kind:'is-login'},
@@ -433,10 +446,31 @@
   if(unreadNode)unreadNode.textContent=String(unread);
   if(readNode)readNode.textContent=String(read);
  }
+ function normalizeNoticeText(value){
+  return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim();
+ }
  function renderList(readSnapshot){
   const box=$('#notification-list');
   updateNotificationSummary(readSnapshot);
-  box.innerHTML=sheetItems.map(item=>{
+  const visible=sheetItems.filter(item=>{
+   const read=!!(readSnapshot&&readSnapshot.child(item.id).child('readAt').exists());
+   if(noticeFilter==='unread'&&read)return false;
+   if(noticeFilter==='read'&&!read)return false;
+   const haystack=normalizeNoticeText([item.serial,item.sender,item.recipient,item.content].join(' '));
+   return !noticeQuery||haystack.includes(noticeQuery);
+  });
+  const count=$('#notification-visible-count');
+  if(count)count.innerHTML='<strong>'+visible.length+'</strong> / '+sheetItems.length+' thông báo phù hợp';
+  document.querySelectorAll('[data-notice-filter]').forEach(button=>{
+   button.setAttribute('aria-pressed',String(button.dataset.noticeFilter===noticeFilter));
+  });
+  if(!visible.length){
+   const hasQuery=!!noticeQuery;
+   box.innerHTML='<div class="notification-filter-empty"><strong>'+(hasQuery?'Không tìm thấy thông báo phù hợp.':'Không có thông báo trong mục này.')+'</strong><br>'+(hasQuery?'Thử từ khóa khác hoặc xóa nội dung tìm kiếm.':'Các thông báo khác sẽ xuất hiện tại đây khi có cập nhật.')+'</div>';
+   return;
+  }
+  box.innerHTML=visible.map(item=>{
    const read=!!(readSnapshot&&readSnapshot.child(item.id).child('readAt').exists());
    return `<article class="notification-item ${read?'read':'unread'}">
     <div class="notification-symbol" aria-hidden="true">🔔</div>
@@ -599,6 +633,17 @@
   if(button)markRead(button.dataset.read);
  });
  $('#mark-all-read').addEventListener('click',markAllRead);
+ const searchInput=$('#notification-search');
+ if(searchInput)searchInput.addEventListener('input',()=>{
+  noticeQuery=normalizeNoticeText(searchInput.value);
+  readSnapshot().then(renderList).catch(error=>console.error('Notification filter read error:',error));
+ });
+ document.querySelectorAll('[data-notice-filter]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   noticeFilter=button.dataset.noticeFilter||'all';
+   readSnapshot().then(renderList).catch(error=>console.error('Notification filter read error:',error));
+  });
+ });
  $('#privacy-accept').addEventListener('click',()=>setPrivacy(true));
  $('#privacy-decline').addEventListener('click',()=>setPrivacy(false));
 
@@ -611,5 +656,5 @@
 </script>
 
 
-<script src="assets/page-loader.js?v=original-2026-12-fix1" defer></script>
+<script src="assets/page-loader.js?v=original-2026-12" defer></script>
 </body></html>

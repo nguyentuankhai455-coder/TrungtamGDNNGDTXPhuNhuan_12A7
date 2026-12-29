@@ -1,0 +1,36 @@
+/* 12A7 Digital Library — phase 02.03 */
+.library-hero{background:radial-gradient(circle at 88% 18%,rgba(215,169,87,.19),transparent 28%),linear-gradient(120deg,#10283f 0%,#174d70 100%)}
+.library-hero .library-hero-note{display:inline-flex;align-items:center;gap:8px;margin-top:17px;padding:8px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.08);color:#f4dfb5;font-size:11px;font-weight:700;position:relative;z-index:1}
+.library-section .section-head{align-items:center}
+.library-refresh{border:1px solid #d9e2e8;border-radius:10px;background:#fff;color:#24465e;padding:9px 13px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:.2s}
+.library-refresh:hover{border-color:#9db5c5;background:#f5f9fb}
+.library-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.library-stat{display:flex;align-items:center;gap:12px;padding:15px 17px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#fff,#f9fbfc)}
+.library-stat-icon{display:grid;place-items:center;width:39px;height:39px;flex:0 0 39px;border-radius:12px;background:#edf4f7;color:#24536d;font-size:15px;font-weight:900}
+.library-stat strong{display:block;color:var(--navy);font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.library-stat small{display:block;margin-top:4px;color:var(--muted);font-size:10px;font-weight:700}
+.library-toolbar{display:flex;flex-direction:column;gap:12px;padding:15px;border:1px solid var(--line);border-radius:15px;background:#fff;margin-bottom:14px}
+.library-search{display:flex;align-items:center;gap:10px;min-height:43px;padding:0 13px;border:1px solid #dfe7ec;border-radius:11px;background:#fbfcfd;color:#6c8290}
+.library-search>span{font-size:22px;line-height:1}
+.library-search input{width:100%;border:0;outline:0;background:transparent;color:var(--navy);font:inherit;font-size:13px}
+.library-search:focus-within{border-color:#7ca7bd;box-shadow:0 0 0 3px rgba(61,126,158,.1)}
+.library-filters{display:flex;flex-wrap:wrap;gap:7px}
+.library-filter{border:1px solid #e0e7eb;border-radius:999px;padding:7px 12px;background:#fff;color:#617483;font:inherit;font-size:11px;font-weight:800;cursor:pointer;transition:.18s}
+.library-filter:hover{border-color:#a9bfcb;color:#244b63}
+.library-filter.is-active{border-color:#173f5a;background:#173f5a;color:#fff}
+.library-results{min-height:90px}
+.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.library-card{display:flex;align-items:flex-start;gap:13px;min-width:0;padding:17px;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:0 4px 15px rgba(16,40,63,.035);transition:transform .18s,border-color .18s,box-shadow .18s}
+.library-card:hover{transform:translateY(-2px);border-color:#c5d5de;box-shadow:0 9px 22px rgba(16,40,63,.075)}
+.library-file-icon{display:grid;place-items:center;width:42px;height:46px;flex:0 0 42px;border-radius:11px;background:#edf4f7;color:#1d5877;font-size:12px;font-weight:900;letter-spacing:-.3px}
+.library-card-copy{min-width:0;flex:1}
+.library-card-title{margin:1px 0 7px;color:var(--navy);font-size:13px;line-height:1.45;font-weight:850;overflow-wrap:anywhere}
+.library-card-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:#83919b;font-size:10px}
+.library-kind{display:inline-flex;padding:4px 7px;border-radius:999px;background:#f0f4f6;color:#567080;font-size:9px;font-weight:850}
+.library-open{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:#17658a;font-size:11px;font-weight:850;text-decoration:none}
+.library-open:hover{text-decoration:underline}
+.library-empty{padding:35px 18px;border:1px dashed #d6e0e6;border-radius:15px;background:#fbfcfd;text-align:center;color:#748591;font-size:12px}
+.library-empty strong{display:block;margin-bottom:5px;color:#29475b;font-size:14px}
+.library-source-note{margin:12px 2px 0;color:#87949d;font-size:10px;line-height:1.6}
+@media(max-width:680px){.library-stats{gap:7px}.library-stat{gap:8px;padding:11px 9px}.library-stat-icon{width:32px;height:32px;flex-basis:32px;border-radius:9px;font-size:11px}.library-stat strong{font-size:18px}.library-stat small{font-size:9px}.library-grid{grid-template-columns:1fr}.library-card{padding:14px}.library-section .section-head{align-items:flex-start}.library-refresh{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.library-card,.library-refresh,.library-filter{transition:none}}

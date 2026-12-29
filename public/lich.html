@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10283f">
+<title>Lịch học & hoạt động | 12A7</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="assets/site.css?v=logo-fix-2">
+<link rel="stylesheet" href="assets/page-loader.css?v=original-2026-12">
+<link rel="stylesheet" href="assets/calendar.css?v=02.01">
+</head>
+<body>
+<div id="a7-page-loader" class="a7-loader-visible" role="status" aria-live="polite" aria-label="Đang tải Cổng thông tin lớp 12A7" aria-hidden="false">
+  <div class="a7-loader-content">
+    <div class="a7-loader-logo-wrap">
+      <img class="a7-loader-logo" src="logo.png" alt="Logo lớp 12A7" width="88" height="88">
+    </div>
+    <div class="a7-loader-wordmark">
+      <p class="a7-loader-title">CỔNG THÔNG TIN LỚP 12A7</p>
+      <p class="a7-loader-subtitle">TRUNG TÂM GDNN – GDTX TÂN BÌNH · PHÂN HIỆU PHÚ NHUẬN</p>
+    </div>
+    <div class="a7-loader-spinner" aria-hidden="true"></div>
+    <p class="a7-loader-caption">ĐANG TẢI LỊCH</p>
+  </div>
+</div>
+
+<div class="site-topline"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Cổng thông tin lớp 12A7">
+      <div class="brand-mark" style="width:64px;height:64px;min-width:64px;max-width:64px;flex:0 0 64px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;line-height:0">
+        <img src="logo.png?v=2" alt="Logo lớp 12A7" style="display:block;width:100%;height:100%;max-width:100%;object-fit:contain;position:static" onerror="this.parentElement.textContent='A7'">
+      </div>
+      <div class="brand-copy">
+        <div class="brand-eyebrow">CLASS OF 2027 · THE LAST CHAPTER</div>
+        <h1 class="brand-title">CỔNG THÔNG TIN LỚP 12A7</h1>
+        <p class="brand-subtitle">Trung tâm GDNN – GDTX Tân Bình · Phân hiệu Phú Nhuận</p>
+      </div>
+    </a>
+    <div class="header-actions">
+      <button class="auth-btn" type="button" data-auth-open="login">Đăng nhập</button>
+      <button class="auth-btn primary" type="button" data-auth-open="register">Đăng ký <span aria-hidden="true">↗</span></button>
+    </div>
+  </div>
+</header>
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a class="nav-link" href="index.html">Trang chủ</a>
+    <a class="nav-link" href="baobai.html">Báo bài</a>
+    <a class="nav-link active" href="lich.html" aria-current="page">Lịch học & hoạt động</a>
+    <a class="nav-link" href="index.html#tin-tuc">Tin tức & sự kiện</a>
+    <a class="nav-link" href="hoctap.html">Góc học tập</a>
+    <a class="nav-link" href="giaovien.html">Giáo viên</a>
+    <a class="nav-link" href="gocxanh.html">Góc xanh</a>
+    <a class="nav-link" href="thanhvien.html">Thành viên</a>
+    <a class="nav-link" href="thuvien.html">Thư viện ảnh</a>
+    <a class="nav-link" href="credits.html">Credits</a>
+  </div>
+</nav>
+
+<main class="page-wrap calendar-page">
+  <section class="page-heading">
+    <div class="section-kicker">02.01 · ACADEMIC CALENDAR</div>
+    <h1>Lịch học & Lịch hoạt động</h1>
+    <p>Theo dõi lịch kiểm tra, lịch thi, hoạt động lớp và những mốc quan trọng của 12A7.</p>
+  </section>
+
+  <section class="calendar-overview" aria-label="Tổng quan lịch">
+    <article class="calendar-stat">
+      <span class="calendar-stat-icon">▦</span>
+      <div><strong id="stat-month">—</strong><span>Sự kiện trong tháng</span></div>
+    </article>
+    <article class="calendar-stat">
+      <span class="calendar-stat-icon">◷</span>
+      <div><strong id="stat-upcoming">—</strong><span>Sự kiện sắp tới · 30 ngày</span></div>
+    </article>
+    <article class="calendar-stat">
+      <span class="calendar-stat-icon">✓</span>
+      <div><strong id="stat-types">—</strong><span>Nhóm sự kiện đang có</span></div>
+    </article>
+  </section>
+
+  <section class="calendar-panel">
+    <div class="calendar-toolbar">
+      <div class="calendar-month-nav">
+        <button class="calendar-icon-btn" type="button" id="prev-period" aria-label="Khoảng thời gian trước">‹</button>
+        <button class="calendar-today-btn" type="button" id="go-today">Hôm nay</button>
+        <button class="calendar-icon-btn" type="button" id="next-period" aria-label="Khoảng thời gian tiếp theo">›</button>
+        <h2 id="period-title" aria-live="polite">Đang tải lịch…</h2>
+      </div>
+      <div class="calendar-view-switch" role="group" aria-label="Chế độ hiển thị">
+        <button type="button" class="is-active" data-view="month" aria-pressed="true">Tháng</button>
+        <button type="button" data-view="week" aria-pressed="false">Tuần</button>
+        <button type="button" data-view="list" aria-pressed="false">Danh sách</button>
+      </div>
+    </div>
+
+    <div class="calendar-filters">
+      <div class="calendar-filter-chips" role="group" aria-label="Lọc theo loại sự kiện">
+        <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+        <button class="filter-chip" type="button" data-filter="Học tập" aria-pressed="false">Học tập</button>
+        <button class="filter-chip" type="button" data-filter="Kiểm tra / Thi" aria-pressed="false">Kiểm tra / Thi</button>
+        <button class="filter-chip" type="button" data-filter="Hoạt động" aria-pressed="false">Hoạt động</button>
+        <button class="filter-chip" type="button" data-filter="Khác" aria-pressed="false">Khác</button>
+      </div>
+      <label class="calendar-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="event-search" type="search" placeholder="Tìm sự kiện, môn học, địa điểm…" autocomplete="off">
+      </label>
+    </div>
+
+    <div id="calendar-message" class="calendar-message" role="status" aria-live="polite">
+      <span class="calendar-spinner" aria-hidden="true"></span> Đang kết nối dữ liệu lịch…
+    </div>
+    <div id="calendar-content" class="calendar-content" hidden></div>
+  </section>
+
+  <section class="calendar-detail-section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">EVENT DETAILS</div>
+        <h2 id="selected-date-title">Chi tiết ngày được chọn</h2>
+        <p>Các mốc thời gian, địa điểm và nội dung liên quan.</p>
+      </div>
+    </div>
+    <div id="selected-day-events" class="calendar-detail-list">
+      <div class="empty-state">Chọn một ngày trên lịch để xem chi tiết.</div>
+    </div>
+  </section>
+
+  <p class="calendar-source-note"><span class="source-dot"></span> Dữ liệu lịch được đồng bộ từ Google Sheets. Thông tin hiển thị theo nội dung do lớp cập nhật.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><div class="footer-brand">12A7 · CLASS OF 2027</div><p>Giữ lại thanh xuân, viết tiếp hành trình.</p></div>
+    <div><p>© 2026 Cổng thông tin lớp 12A7</p><p>Liên hệ: <a href="mailto:12a7.phanhieuttgdnngdtxtanbinh@gmail.com">12a7.phanhieuttgdnngdtxtanbinh@gmail.com</a></p></div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/calendar.js?v=02.01-gviz2" defer></script>
+<script src="assets/page-loader.js?v=original-2026-12" defer></script>
+</body>
+</html>
